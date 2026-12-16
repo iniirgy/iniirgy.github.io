@@ -319,6 +319,7 @@ h2[tabindex="-1"]:focus:not(:focus-visible){outline:none}
 .tentang-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:2.5rem;align-items:start}
 .tentang-grid .lead{font-size:clamp(1.45rem,3vw,2rem);font-weight:800;line-height:1.45;margin:0 0 1rem}
 .tentang-grid .lead em{color:var(--hijau);font-style:normal}
+.tentang-grid .lead-cerita{font-size:clamp(1.35rem,2.6vw,1.85rem);line-height:1.42}
 .tentang-grid p{line-height:1.7;margin:0 0 1rem}
 .panel-hitam{background:var(--hitam);color:var(--putih);border:var(--border);box-shadow:10px 10px 0 var(--hijau);
   padding:1.6rem;transform:rotate(1deg)}
@@ -360,15 +361,23 @@ h2[tabindex="-1"]:focus:not(:focus-visible){outline:none}
 .kartu .btn{align-self:flex-start;margin-top:.4rem}
 .kartu.sembunyi{display:none}
 
-/* channel */
-.grid-channel{display:grid;grid-template-columns:1fr 1fr;gap:1.8rem}
-.kartu-channel{border:var(--border);padding:2rem;position:relative;overflow:hidden}
+/* channel: tiga kartu sejajar di desktop, bertumpuk di HP */
+.grid-channel{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.kartu-channel{border:var(--border);padding:1.8rem;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;align-items:flex-start}
 .kartu-channel.hijau{background:var(--hijau);color:var(--putih);box-shadow:10px 10px 0 var(--hitam)}
 .kartu-channel.hitam{background:var(--hitam);color:var(--putih);box-shadow:10px 10px 0 var(--hijau)}
-.kartu-channel h3{font-size:clamp(2.3rem,5.2vw,3.7rem);margin:.4rem 0 .8rem;transform:rotate(-2deg);
+.kartu-channel.putih{background:var(--putih);color:var(--hitam);box-shadow:10px 10px 0 var(--hijau)}
+.kartu-channel h3{font-size:clamp(2.15rem,3.7vw,3.25rem);margin:.4rem 0 .8rem;transform:rotate(-2deg);
   text-shadow:.05em .05em 0 rgba(0,0,0,.6)}
-.kartu-channel p{line-height:1.65;margin:0 0 1.4rem;max-width:46ch}
+.kartu-channel.putih h3{text-shadow:.05em .05em 0 var(--hijau-terang)}
+.kartu-channel.putih .burst{color:var(--hijau);opacity:.28}
+.kartu-channel p{line-height:1.65;margin:0 0 1.4rem;max-width:46ch;flex:1}
 .kartu-channel .burst{position:absolute;right:-14px;top:-24px;font-size:7rem;line-height:1;opacity:.22;pointer-events:none}
+.kartu-channel .lencana-channel{display:inline-flex;align-items:center;min-height:44px;
+  transform:skewX(var(--skew));border:var(--border);background:var(--hitam);color:var(--putih);
+  padding:.55rem 1.15rem;font-weight:800;box-shadow:5px 5px 0 var(--hijau)}
+.kartu-channel .lencana-channel>span{display:inline-block;transform:skewX(8deg)}
 
 /* skill */
 .grid-skill{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.8rem}
@@ -496,6 +505,7 @@ html.gerak [data-reveal].menunggu{opacity:0}
 .kartu-channel{transition:transform 200ms cubic-bezier(.2,.9,.3,1.12),box-shadow 200ms var(--ease-out)}
 .kartu-channel.hijau:hover{transform:translate(-3px,-3px) rotate(-.5deg);box-shadow:14px 14px 0 var(--hitam)}
 .kartu-channel.hitam:hover{transform:translate(-3px,-3px) rotate(.5deg);box-shadow:14px 14px 0 var(--hijau)}
+.kartu-channel.putih:hover{transform:translate(-3px,-3px) rotate(-.5deg);box-shadow:14px 14px 0 var(--hijau)}
 .skill .ikon{transition:transform 200ms var(--ease-back)}
 .skill:hover .ikon{transform:rotate(4deg) scale(1.12)}
 .alur .langkah{transition:transform 160ms var(--ease-back)}
@@ -908,6 +918,7 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   .pecahan.p3{display:none}
   .pecahan.p6{width:40px;height:20px;right:4%}
   .kartu-channel{padding:1.3rem}
+  .kartu-channel h3{font-size:2.55rem}
   .skill,.item-misi,.panel-hitam{padding:1.15rem}
   .kartu-visi{box-shadow:8px 8px 0 var(--hijau-terang)}
   .btn{padding:.65rem 1rem;font-size:1.02rem}
@@ -1102,6 +1113,75 @@ html[lang="en"] .menu button.menu-panjang{font-size:min(4.6rem,6.2vw,7.6dvh)}
 }
 /* label transisi lingkaran untuk nama layar panjang */
 .label-transisi.panjang{font-size:clamp(2rem,7.2vw,4.4rem)}
+
+/* ============================================================
+   LATAR DIAM, KOTA + BINTANG BERGERAK (arahan CEO terakhir)
+   Sunburst, lapis sinar, denut gradasi, halftone, partikel,
+   pecahan diagonal, speed-lines, sapuan cahaya, sorotan cursor,
+   dan parallax latar BEKU di posisi statis. Yang tetap bergerak
+   di latar hanya siluet kota (bergeser sangat pelan + jendela
+   berkelip bergantian) dan bintang (melayang/berkelip, bintang
+   besar berputar lambat). Non-latar tetap seperti sebelumnya:
+   huruf menu, karakter, strip berjalan, coretan putih, transisi
+   lingkaran. Blok ini paling akhir + !important agar menang atas
+   aturan ambient lama, reduced-motion, dan mode hemat; kota &
+   bintang tetap jalan di hemat/hemat-plus versi paling ringan
+   (lebih sedikit, lebih lambat, hanya transform/opacity).
+   ============================================================ */
+.hero::before{animation:none!important;transform:none!important;will-change:auto}
+.hero-halftone{transform:none!important}
+.hero-halftone i{animation:none!important;transform:none!important;will-change:auto}
+.lapis-sinar,.lapis-denut{animation:none!important;transform:none!important;will-change:auto}
+.lapis-denut{opacity:.55}
+.sapuan-hijau,.sorot-cursor,.lapis-garis{display:none!important}
+.lapis-bintang,.lapis-partikel{transform:none!important;will-change:auto}
+.partikel{animation:none!important;transform:none!important;opacity:.5}
+.pecahan{animation:none!important;transform:rotate(-6deg);will-change:auto}
+.ticker{transform:rotate(14deg)!important}
+/* kota: bergeser sangat pelan tanpa parallax cursor */
+@keyframes kotaGeser{
+  from{transform:translate3d(-8px,0,0) scaleX(1.06)}
+  to{transform:translate3d(8px,0,0) scaleX(1.06)}}
+.kota{animation:kotaGeser 14s ease-in-out infinite alternate!important}
+.kota::before{animation:jendelaKelip2 5.6s ease-in-out -2.8s infinite!important}
+.kota::after{animation:jendelaKelip 4.6s ease-in-out infinite!important}
+/* bintang kecil melayang/berkelip; bintang besar berputar lambat */
+.bintang-latar{animation:kelipBintang var(--dur,3s) ease-in-out var(--dly,0s) infinite alternate!important}
+.bintang-besar{animation:bintangBesarPutar 46s linear infinite!important;will-change:auto}
+@keyframes bintangBesarPutar{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
+/* hemat: kota + bintang lebih lambat; hemat-plus: hanya kelip
+   jendela kota + sedikit bintang lambat (paling ringan) */
+html.hemat .kota{animation-duration:18s!important}
+html.hemat .kota::before{display:none!important}
+html.hemat .kota::after{animation-duration:6s!important}
+html.hemat .bintang-latar{animation-duration:calc(var(--dur,3s)*1.6)!important}
+html.hemat .bintang-besar{animation-duration:64s!important}
+html.hemat-plus .kota{animation:none!important;transform:scaleX(1.06)}
+html.hemat-plus .kota::after{animation:jendelaKelip 7s ease-in-out infinite!important}
+html.hemat-plus .bintang-latar{animation-duration:calc(var(--dur,3s)*2.2)!important}
+
+/* kartu karya tidak dipublish: bintang berputar pelan + label
+   berdenyut halus (transform saja, ringan di HP lemah) */
+.kartu-lainnya .judul-sampul-lainnya{font-size:clamp(1.55rem,2.2vw,2rem);
+  line-height:1.08;max-width:212px}
+.kartu-lainnya .bintang-lainnya{position:absolute;left:50%;top:50%;width:128px;height:128px;
+  margin:-64px 0 0 -64px;background:rgba(61,220,116,.34);pointer-events:none;
+  clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+  animation:bintangLainnyaPutar 16s linear infinite}
+@keyframes bintangLainnyaPutar{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.kartu-lainnya .pita-lainnya{animation:pitaLainnyaDenyut 2.4s ease-in-out infinite alternate}
+@keyframes pitaLainnyaDenyut{from{transform:rotate(-3deg) scale(1)}
+  to{transform:rotate(-3deg) scale(1.09)}}
+.kartu-lainnya .lencana-lainnya{display:inline-flex;align-items:center;min-height:44px;
+  align-self:flex-start;margin-top:.4rem;transform:skewX(var(--skew));
+  border:var(--border);background:var(--hitam);color:var(--putih);
+  padding:.55rem 1.15rem;font-weight:800;text-transform:uppercase;
+  box-shadow:5px 5px 0 var(--hijau)}
+.kartu-lainnya .lencana-lainnya>span{display:inline-block;transform:skewX(8deg)}
+html.hemat .kartu-lainnya .bintang-lainnya{animation-duration:26s}
+html.hemat .kartu-lainnya .pita-lainnya{animation-duration:3.2s}
+html.hemat-plus .kartu-lainnya .bintang-lainnya{animation-duration:36s}
+html.hemat-plus .kartu-lainnya .pita-lainnya{animation:none}
 </style>
 </head>
 <body>
@@ -1165,7 +1245,7 @@ html[lang="en"] .menu button.menu-panjang{font-size:min(4.6rem,6.2vw,7.6dvh)}
           <li><button type="button" data-target="karya" data-no="02" aria-label="02 Karya"
             data-status="Lihat karya pilihan" data-sub="Ketuk untuk membuka layarnya"><span class="no" aria-hidden="true">02</span><span data-ransom="acak" aria-hidden="true">KARYA</span></button></li>
           <li><button type="button" data-target="channel" data-no="03" aria-label="03 Channel"
-            data-status="Dua channel, satu kreator" data-sub="Ketuk untuk membuka layarnya"><span class="no" aria-hidden="true">03</span><span data-ransom="acak" aria-hidden="true">CHANNEL</span></button></li>
+            data-status="Tiga channel, satu kreator" data-sub="Ketuk untuk membuka layarnya"><span class="no" aria-hidden="true">03</span><span data-ransom="acak" aria-hidden="true">CHANNEL</span></button></li>
           <li><button type="button" data-target="skill" data-no="04" aria-label="04 Skill"
             data-status="Keahlian di balik layar" data-sub="Ketuk untuk membuka layarnya"><span class="no" aria-hidden="true">04</span><span data-ransom="acak" aria-hidden="true">SKILL</span></button></li>
           <li><button type="button" class="menu-panjang" data-target="visi-misi" data-no="05" aria-label="05 Visi &amp; Misi"
@@ -1205,9 +1285,9 @@ html[lang="en"] .menu button.menu-panjang{font-size:min(4.6rem,6.2vw,7.6dvh)}
   </div>
   <div class="tentang-grid">
     <div>
-      <p class="lead">Aku Irgy F.S — kreator video pendek yang mengubah kisah nyata paling aneh jadi tontonan <em>“kok bisa?!”</em> di bawah satu menit.</p>
-      <p>Fokusku video fakta: satu kejadian nyata yang terdengar mustahil, dibedah langkah demi langkah sampai penonton paham mekanismenya — bukan sekadar kaget lalu scroll lewat. Setiap video dibangun dari hook di detik pertama, animasi yang terus hidup, dan penutup yang mengajak penonton ikut berkomentar.</p>
-      <p>Saat ini aku menjalankan dua channel YouTube Shorts: <strong>Grin Clips</strong> dan <strong>Si Bro Grin</strong>. Di luar video, aku juga mengerjakan desain UI dan scripting Roblox.</p>
+      <p class="lead lead-cerita">IRGY F.S — Lahir dan besar di Balikpapan, siswa SMK jurusan Akuntansi yang merintis bisnis game sejak SMP.</p>
+      <p>Sejak umur 14 tahun di bangku kelas 9, saya sudah menghasilkan uang sendiri dari bisnis jual beli jasa dan item game di Roblox dan Free Fire. Item saya beli dari platform dan komunitas, lalu saya jual kembali di platform, komunitas, dan marketplace. Hasilnya tidak saya habiskan: saya putar lagi menjadi modal, hingga terbeli laptop dan HP dari keringat sendiri.</p>
+      <p>Bagian tersulitnya adalah ketika harga item mengalami penurunan — stok sudah terlanjur dibeli, pasar bergerak turun. Dari situ saya belajar membaca pasar, mengatur modal, dan tidak panik. Sekarang, dengan laptop dan skill yang terus diasah, saya merintis langkah berikutnya di dunia game dan konten.</p>
       <div class="alur" aria-label="Alur produksi">
         <span class="langkah"><span>Ide</span></span><span class="panah" aria-hidden="true">→</span>
         <span class="langkah"><span>Naskah</span></span><span class="panah" aria-hidden="true">→</span>
@@ -1240,7 +1320,7 @@ html[lang="en"] .menu button.menu-panjang{font-size:min(4.6rem,6.2vw,7.6dvh)}
   <div class="judul-bagian">
     <span class="no" aria-hidden="true">02</span>
     <h2 class="poster" tabindex="-1">Karya <span class="hijau">Pilihan</span></h2>
-    <p>Video yang sudah tayang dan bisa langsung ditonton. Saring berdasarkan channel-nya.</p>
+    <p>Video yang sudah tayang bisa langsung ditonton — plus satu karya lainnya yang memang tidak saya publish. Saring berdasarkan channel-nya.</p>
   </div>
 
   <div class="filter-bar" role="group" aria-label="Saring karya berdasarkan channel">
@@ -1319,6 +1399,20 @@ html[lang="en"] .menu button.menu-panjang{font-size:min(4.6rem,6.2vw,7.6dvh)}
         <a class="btn btn-hitam" href="https://youtube.com/shorts/X5kh6PR7aFI" target="_blank" rel="noopener"><span>Tonton ▶</span></a>
       </div>
     </article>
+
+    <article class="kartu kartu-lainnya" data-channel="lainnya">
+      <div class="sampul sampul-hitam">
+        <span class="pita pita-lainnya">TIDAK DIPUBLISH ★</span>
+        <span class="bintang-lainnya" aria-hidden="true"></span>
+        <span class="judul-sampul judul-sampul-lainnya">Karya Lainnya</span>
+      </div>
+      <div class="isi">
+        <span class="channel">Tidak Dipublish</span>
+        <h3>Karya Lainnya</h3>
+        <p>Ada karya lain yang memang tidak saya publish.</p>
+        <span class="lencana-lainnya"><span>Tidak Dipublish ★</span></span>
+      </div>
+    </article>
   </div>
 </section>
   </div>
@@ -1331,7 +1425,7 @@ html[lang="en"] .menu button.menu-panjang{font-size:min(4.6rem,6.2vw,7.6dvh)}
 <section class="bagian" id="channel" style="padding-top:1rem">
   <div class="judul-bagian">
     <span class="no" aria-hidden="true">03</span>
-    <h2 class="poster" tabindex="-1">Dua <span class="hijau">Channel</span></h2>
+    <h2 class="poster" tabindex="-1">Tiga <span class="hijau">Channel</span></h2>
   </div>
   <div class="grid-channel">
     <article class="kartu-channel hijau">
@@ -1347,6 +1441,13 @@ html[lang="en"] .menu button.menu-panjang{font-size:min(4.6rem,6.2vw,7.6dvh)}
       <h3 class="poster">Si Bro Grin</h3>
       <p>Channel kedua dengan rasa berbeda: fakta visual detail — objek utama sangat rinci, ramai figur, banner hitam beraksen terang — tayang konsisten tiga kali sehari.</p>
       <a class="btn btn-hijau" href="https://www.youtube.com/@GrenLidi" target="_blank" rel="noopener" aria-label="Buka profil channel Si Bro Grin di YouTube"><span>Buka Profil Channel ▶</span></a>
+    </article>
+    <article class="kartu-channel putih">
+      <span class="burst" aria-hidden="true">★</span>
+      <span class="pita hijau">Konten Game</span>
+      <h3 class="poster">TikTok</h3>
+      <p>Konten game — 29K follower</p>
+      <span class="lencana-channel"><span>29K Follower ★</span></span>
     </article>
   </div>
 </section>
@@ -1404,7 +1505,7 @@ html[lang="en"] .menu button.menu-panjang{font-size:min(4.6rem,6.2vw,7.6dvh)}
     <article class="kartu-visi">
       <span class="burst" aria-hidden="true">★</span>
       <span class="pita hitam">Visi ★</span>
-      <p class="teks-visi">Membangun studio game dan konten sendiri dari nol — mulai dari channel fakta dan script game, tumbuh jadi brand yang dikenal dan menghasilkan.</p>
+      <p class="teks-visi">Membangun studio game dan konten sendiri dari nol — berawal dari bisnis item game sejak SMP, tumbuh jadi brand yang dikenal dan menghasilkan.</p>
     </article>
 
     <h3 class="poster subjudul-misi">Empat <span class="hijau">Misi ★</span></h3>
@@ -2037,30 +2138,17 @@ html[lang="en"] .menu button.menu-panjang{font-size:min(4.6rem,6.2vw,7.6dvh)}
         return;
       }
       bingkaiTerakhir = waktu;
-      if(!cursorAktif && sentuhSaja){
-        targetX = Math.sin(waktu / 2600) * 0.75;
-        targetY = Math.cos(waktu / 3400) * 0.55;
-        targetCx = lebarLayar * (0.5 + Math.sin(waktu / 2600) * 0.34);
-        targetCy = tinggiLayar * (0.38 + Math.cos(waktu / 3400) * 0.22);
-      }
+      /* latar diam (hanya kota+bintang bergerak via CSS): tidak ada
+         drift otomatis di sentuh, loop berhenti begitu nilai menetap */
       kiniX += (targetX - kiniX) * 0.07;
       kiniY += (targetY - kiniY) * 0.07;
       skalaKini += (skalaTarget - skalaKini) * 0.16;
       setVar("--mx", (kiniX * amplitudo).toFixed(3));
       setVar("--my", (kiniY * amplitudo).toFixed(3));
       setVar("--tokoh-skala", skalaKini.toFixed(3));
-      if(targetCx !== null){
-        if(kiniCx === null){ kiniCx = targetCx; kiniCy = targetCy; }
-        kiniCx += (targetCx - kiniCx) * 0.12;
-        kiniCy += (targetCy - kiniCy) * 0.12;
-        setVar("--cx", kiniCx.toFixed(0) + "px");
-        setVar("--cy", kiniCy.toFixed(0) + "px");
-      }
-      var menetap = !sentuhSaja &&
+      var menetap =
         Math.abs(targetX - kiniX) < 0.0015 && Math.abs(targetY - kiniY) < 0.0015 &&
-        Math.abs(skalaTarget - skalaKini) < 0.0015 &&
-        (targetCx === null || (Math.abs(targetCx - kiniCx) < 0.6 &&
-                               Math.abs(targetCy - kiniCy) < 0.6));
+        Math.abs(skalaTarget - skalaKini) < 0.0015;
       if(menetap){ loopJalan = false; return; }
       rafId = requestAnimationFrame(langkahParallax);
     }
@@ -2235,7 +2323,7 @@ html[lang="en"] .menu button.menu-panjang{font-size:min(4.6rem,6.2vw,7.6dvh)}
   "Kenalan dulu sama Irgy F.S": "Get to know Irgy F.S",
   "Ketuk untuk membuka layarnya": "Tap to open the screen",
   "Lihat karya pilihan": "See selected works",
-  "Dua channel, satu kreator": "Two channels, one creator",
+  "Tiga channel, satu kreator": "Three channels, one creator",
   "Keahlian di balik layar": "Skills behind the scenes",
   "Visi & misi merintis di dunia game": "Vision & mission: starting out in games",
   "Mampir dan nonton karyanya": "Drop by and watch the work",
@@ -2256,13 +2344,9 @@ html[lang="en"] .menu button.menu-panjang{font-size:min(4.6rem,6.2vw,7.6dvh)}
   "05 · Visi & Misi": "05 · Vision & Mission",
   "06 · Kontak": "06 · Contact",
   "Tentang": "About",
-  "Aku Irgy F.S — kreator video pendek yang mengubah kisah nyata paling aneh jadi tontonan": "I'm Irgy F.S — a short-form creator who turns the strangest true stories into",
-  "“kok bisa?!”": "“how is that even possible?!”",
-  "di bawah satu menit.": "videos under a minute long.",
-  "Fokusku video fakta: satu kejadian nyata yang terdengar mustahil, dibedah langkah demi langkah sampai penonton paham mekanismenya — bukan sekadar kaget lalu scroll lewat. Setiap video dibangun dari hook di detik pertama, animasi yang terus hidup, dan penutup yang mengajak penonton ikut berkomentar.": "My focus is fact videos: one real event that sounds impossible, broken down step by step until viewers actually get the mechanism — not just a quick shock before scrolling on. Every video is built on a first-second hook, animation that never sits still, and an ending that invites viewers to comment.",
-  "Saat ini aku menjalankan dua channel YouTube Shorts:": "Right now I run two YouTube Shorts channels:",
-  "dan": "and",
-  ". Di luar video, aku juga mengerjakan desain UI dan scripting Roblox.": ". Beyond video, I also work on UI design and Roblox scripting.",
+  "IRGY F.S — Lahir dan besar di Balikpapan, siswa SMK jurusan Akuntansi yang merintis bisnis game sejak SMP.": "IRGY F.S — Born and raised in Balikpapan, a vocational high school student majoring in Accounting who has been building a gaming business since junior high.",
+  "Sejak umur 14 tahun di bangku kelas 9, saya sudah menghasilkan uang sendiri dari bisnis jual beli jasa dan item game di Roblox dan Free Fire. Item saya beli dari platform dan komunitas, lalu saya jual kembali di platform, komunitas, dan marketplace. Hasilnya tidak saya habiskan: saya putar lagi menjadi modal, hingga terbeli laptop dan HP dari keringat sendiri.": "At 14, back in 9th grade, I was already earning my own money buying and selling gaming services and items in Roblox and Free Fire. I bought items from platforms and communities, then sold them back on platforms, in communities, and on marketplaces. I didn't blow the earnings: I rolled them back into capital, until I had bought a laptop and a phone through my own hard work.",
+  "Bagian tersulitnya adalah ketika harga item mengalami penurunan — stok sudah terlanjur dibeli, pasar bergerak turun. Dari situ saya belajar membaca pasar, mengatur modal, dan tidak panik. Sekarang, dengan laptop dan skill yang terus diasah, saya merintis langkah berikutnya di dunia game dan konten.": "The hardest part was when item prices dropped — the stock was already bought, and the market kept moving down. That taught me to read the market, manage my capital, and stay calm. Now, with a laptop and skills I keep sharpening, I'm building my next step in gaming and content.",
   "Alur produksi": "Production flow",
   "Ide": "Idea",
   "Naskah": "Script",
@@ -2276,23 +2360,31 @@ html[lang="en"] .menu button.menu-panjang{font-size:min(4.6rem,6.2vw,7.6dvh)}
   "Ditutup ajakan komen + subscribe": "Ends with a comment + subscribe call",
   "Karya": "Selected",
   "Pilihan": "Works",
-  "Video yang sudah tayang dan bisa langsung ditonton. Saring berdasarkan channel-nya.": "Videos that are already live and ready to watch. Filter them by channel.",
+  "Video yang sudah tayang bisa langsung ditonton — plus satu karya lainnya yang memang tidak saya publish. Saring berdasarkan channel-nya.": "Videos that are already live are ready to watch — plus other work that I intentionally don't publish. Filter them by channel.",
   "Saring karya berdasarkan channel": "Filter works by channel",
   "Semua": "All",
   "Tayang ★": "Live ★",
+  "TIDAK DIPUBLISH ★": "NOT PUBLISHED ★",
+  "Karya Lainnya": "Other Work",
+  "Tidak Dipublish": "Not Published",
+  "Ada karya lain yang memang tidak saya publish.": "Some of my work is intentionally not published.",
+  "Tidak Dipublish ★": "Not Published ★",
   "Tonton ▶": "Watch ▶",
   "Kisah nyata Frane Selak yang selamat dari kecelakaan kereta, pesawat, bus, sampai mobil terbakar — lalu menang lotre.": "The true story of Frane Selak, who survived a train crash, a plane fall, a bus crash, and a burning car — then won the lottery.",
   "Ratusan orang menari tanpa henti selama berminggu-minggu sampai tumbang. Apa yang sebenarnya terjadi di Strasbourg?": "Hundreds of people danced non-stop for weeks until they collapsed. What really happened in Strasbourg?",
   "Mehran Karimi Nasseri terjebak di Terminal 1 Bandara Charles de Gaulle dan menjadikannya rumah selama 18 tahun.": "Mehran Karimi Nasseri got stuck in Terminal 1 of Charles de Gaulle Airport and made it his home for 18 years.",
   "Animasi anak tentang Bima yang belajar membereskan kamarnya — tayang juga di Instagram Reels dan Facebook.": "A kids' animation about Bima learning to tidy his room — also live on Instagram Reels and Facebook.",
   "Kapal perang termegah Swedia yang tenggelam hanya 20 menit setelah berlayar pertama kali. Episode pembuka Si Bro Grin.": "Sweden's mightiest warship, sunk just 20 minutes into its maiden voyage. The opening episode of Si Bro Grin.",
-  "Dua": "Two",
+  "Tiga": "Three",
   "Channel": "Channels",
   "Channel utama: kisah nyata dan fakta “kok bisa?!” dengan animasi 3D, kamera sinematik, dan subtitle karaoke kata per kata. Cross-post ke Instagram Reels dan Facebook.": "The main channel: true stories and “how is that possible?!” facts with 3D animation, cinematic camera work, and word-by-word karaoke subtitles. Cross-posted to Instagram Reels and Facebook.",
   "Channel kedua dengan rasa berbeda: fakta visual detail — objek utama sangat rinci, ramai figur, banner hitam beraksen terang — tayang konsisten tiga kali sehari.": "The second channel, with a different flavor: richly detailed visual facts — a highly detailed hero object, crowds of figures, black banners with bright accents — posted consistently three times a day.",
   "Buka Profil Channel ▶": "Open Channel Profile ▶",
   "Buka profil channel Grin Clips di YouTube": "Open the Grin Clips channel profile on YouTube",
   "Buka profil channel Si Bro Grin di YouTube": "Open the Si Bro Grin channel profile on YouTube",
+  "Konten Game": "Gaming Content",
+  "Konten game — 29K follower": "Gaming content — 29K followers",
+  "29K Follower ★": "29K Followers ★",
   "Ide & Naskah Video Fakta": "Fact Video Ideas & Scripts",
   "Mencari kisah nyata terverifikasi, menyusunnya jadi tabel scene, dan menulis narasi per kalimat utuh yang siap di-dubbing.": "Finding verified true stories, shaping them into scene tables, and writing narration in complete sentences ready for dubbing.",
   "Editing Shorts": "Shorts Editing",
@@ -2304,7 +2396,7 @@ html[lang="en"] .menu button.menu-panjang{font-size:min(4.6rem,6.2vw,7.6dvh)}
   "& Misi": "& Mission",
   "Arah yang kutuju dan langkah yang kujalani sebagai pengusaha pemula yang baru merintis di dunia game dan konten.": "Where I'm headed and the steps I'm taking as a beginner entrepreneur just starting out in games and content.",
   "Visi ★": "Vision ★",
-  "Membangun studio game dan konten sendiri dari nol — mulai dari channel fakta dan script game, tumbuh jadi brand yang dikenal dan menghasilkan.": "To build my own game and content studio from zero — starting with fact channels and game scripts, growing into a brand people know and that earns.",
+  "Membangun studio game dan konten sendiri dari nol — berawal dari bisnis item game sejak SMP, tumbuh jadi brand yang dikenal dan menghasilkan.": "To build my own game and content studio from zero — starting from an in-game item business in junior high, growing into a brand people know and that earns.",
   "Empat": "Four",
   "Misi ★": "Missions ★",
   "Merintis dengan modal skill: belajar, mencoba, membuktikan lewat karya nyata, dan mencari peluang — bukan menunggu sempurna.": "Start with skill as my capital: learning, experimenting, proving it through real work, and hunting for opportunities — not waiting for perfection.",
