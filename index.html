@@ -378,6 +378,8 @@ h2[tabindex="-1"]:focus:not(:focus-visible){outline:none}
   transform:skewX(var(--skew));border:var(--border);background:var(--hitam);color:var(--putih);
   padding:.55rem 1.15rem;font-weight:800;box-shadow:5px 5px 0 var(--hijau)}
 .kartu-channel .lencana-channel>span{display:inline-block;transform:skewX(8deg)}
+.kartu-channel .statistik-channel{font-weight:800;line-height:1.5;
+  margin:0 0 1rem;overflow-wrap:break-word}
 
 /* skill */
 .grid-skill{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.8rem}
@@ -1182,6 +1184,9 @@ html.hemat .kartu-lainnya .bintang-lainnya{animation-duration:26s}
 html.hemat .kartu-lainnya .pita-lainnya{animation-duration:3.2s}
 html.hemat-plus .kartu-lainnya .bintang-lainnya{animation-duration:36s}
 html.hemat-plus .kartu-lainnya .pita-lainnya{animation:none}
+/* kartu HIDDEN: sampul hijau, bintang hitam berputar berlawanan arah */
+.kartu-hidden .bintang-lainnya{background:rgba(0,0,0,.30);
+  animation-direction:reverse}
 </style>
 </head>
 <body>
@@ -1320,7 +1325,7 @@ html.hemat-plus .kartu-lainnya .pita-lainnya{animation:none}
   <div class="judul-bagian">
     <span class="no" aria-hidden="true">02</span>
     <h2 class="poster" tabindex="-1">Karya <span class="hijau">Pilihan</span></h2>
-    <p>Video yang sudah tayang bisa langsung ditonton — plus satu karya lainnya yang memang tidak saya publish. Saring berdasarkan channel-nya.</p>
+    <p>Video yang sudah tayang bisa langsung ditonton — plus karya lainnya yang memang tidak saya publish. Saring berdasarkan channel-nya.</p>
   </div>
 
   <div class="filter-bar" role="group" aria-label="Saring karya berdasarkan channel">
@@ -1413,6 +1418,20 @@ html.hemat-plus .kartu-lainnya .pita-lainnya{animation:none}
         <span class="lencana-lainnya"><span>Tidak Dipublish ★</span></span>
       </div>
     </article>
+
+    <article class="kartu kartu-lainnya kartu-hidden" data-channel="lainnya">
+      <div class="sampul sampul-hijau">
+        <span class="pita hitam pita-lainnya">TIDAK DIPUBLISH ★</span>
+        <span class="bintang-lainnya" aria-hidden="true"></span>
+        <span class="judul-sampul judul-sampul-lainnya">HIDDEN</span>
+      </div>
+      <div class="isi">
+        <span class="channel">Tidak Dipublish</span>
+        <h3>HIDDEN</h3>
+        <p>Karya ini memang tidak saya publish.</p>
+        <span class="lencana-lainnya"><span>Tidak Dipublish ★</span></span>
+      </div>
+    </article>
   </div>
 </section>
   </div>
@@ -1446,8 +1465,9 @@ html.hemat-plus .kartu-lainnya .pita-lainnya{animation:none}
       <span class="burst" aria-hidden="true">★</span>
       <span class="pita hijau">Konten Game</span>
       <h3 class="poster">TikTok</h3>
-      <p>Konten game — 29K follower</p>
-      <span class="lencana-channel"><span>29K Follower ★</span></span>
+      <p>Konten game</p>
+      <span class="statistik-channel">29,7K follower · 3K+ suka · 145K view teratas</span>
+      <span class="lencana-channel"><span>HIDDEN ★</span></span>
     </article>
   </div>
 </section>
@@ -2360,7 +2380,7 @@ html.hemat-plus .kartu-lainnya .pita-lainnya{animation:none}
   "Ditutup ajakan komen + subscribe": "Ends with a comment + subscribe call",
   "Karya": "Selected",
   "Pilihan": "Works",
-  "Video yang sudah tayang bisa langsung ditonton — plus satu karya lainnya yang memang tidak saya publish. Saring berdasarkan channel-nya.": "Videos that are already live are ready to watch — plus other work that I intentionally don't publish. Filter them by channel.",
+  "Video yang sudah tayang bisa langsung ditonton — plus karya lainnya yang memang tidak saya publish. Saring berdasarkan channel-nya.": "Videos that are already live are ready to watch — plus other work that I intentionally don't publish. Filter them by channel.",
   "Saring karya berdasarkan channel": "Filter works by channel",
   "Semua": "All",
   "Tayang ★": "Live ★",
@@ -2368,6 +2388,7 @@ html.hemat-plus .kartu-lainnya .pita-lainnya{animation:none}
   "Karya Lainnya": "Other Work",
   "Tidak Dipublish": "Not Published",
   "Ada karya lain yang memang tidak saya publish.": "Some of my work is intentionally not published.",
+  "Karya ini memang tidak saya publish.": "This work is intentionally not published.",
   "Tidak Dipublish ★": "Not Published ★",
   "Tonton ▶": "Watch ▶",
   "Kisah nyata Frane Selak yang selamat dari kecelakaan kereta, pesawat, bus, sampai mobil terbakar — lalu menang lotre.": "The true story of Frane Selak, who survived a train crash, a plane fall, a bus crash, and a burning car — then won the lottery.",
@@ -2383,8 +2404,8 @@ html.hemat-plus .kartu-lainnya .pita-lainnya{animation:none}
   "Buka profil channel Grin Clips di YouTube": "Open the Grin Clips channel profile on YouTube",
   "Buka profil channel Si Bro Grin di YouTube": "Open the Si Bro Grin channel profile on YouTube",
   "Konten Game": "Gaming Content",
-  "Konten game — 29K follower": "Gaming content — 29K followers",
-  "29K Follower ★": "29K Followers ★",
+  "Konten game": "Gaming content",
+  "29,7K follower · 3K+ suka · 145K view teratas": "29.7K followers · 3K+ likes · 145K top views",
   "Ide & Naskah Video Fakta": "Fact Video Ideas & Scripts",
   "Mencari kisah nyata terverifikasi, menyusunnya jadi tabel scene, dan menulis narasi per kalimat utuh yang siap di-dubbing.": "Finding verified true stories, shaping them into scene tables, and writing narration in complete sentences ready for dubbing.",
   "Editing Shorts": "Shorts Editing",
