@@ -316,23 +316,11 @@ h2[tabindex="-1"]:focus:not(:focus-visible){outline:none}
   -webkit-mask-image:linear-gradient(225deg,#000,transparent 75%);mask-image:linear-gradient(225deg,#000,transparent 75%)}
 
 /* tentang */
-.tentang-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:2.5rem;align-items:start}
+.tentang-grid{display:grid;grid-template-columns:minmax(0,880px);align-items:start}
 .tentang-grid .lead{font-size:clamp(1.45rem,3vw,2rem);font-weight:800;line-height:1.45;margin:0 0 1rem}
 .tentang-grid .lead em{color:var(--hijau);font-style:normal}
 .tentang-grid .lead-cerita{font-size:clamp(1.35rem,2.6vw,1.85rem);line-height:1.42}
 .tentang-grid p{line-height:1.7;margin:0 0 1rem}
-.panel-hitam{background:var(--hitam);color:var(--putih);border:var(--border);box-shadow:10px 10px 0 var(--hijau);
-  padding:1.6rem;transform:rotate(1deg)}
-.panel-hitam h3{margin:0 0 1rem;font-size:1.8rem}
-.panel-hitam ul{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
-.panel-hitam li{display:flex;gap:.6rem;align-items:baseline;font-weight:600}
-.panel-hitam li::before{content:"★";color:var(--hijau-terang)}
-.alur{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:1.4rem}
-.alur .langkah{transform:skewX(var(--skew));border:var(--border);background:var(--putih);
-  padding:.55rem 1.1rem;font-weight:800;text-transform:uppercase;font-size:1.02rem;box-shadow:4px 4px 0 var(--hitam)}
-.alur .langkah span{display:inline-block;transform:skewX(8deg)}
-.alur .langkah.puncak{background:var(--hijau);color:var(--putih)}
-.alur .panah{font-family:var(--font-poster);color:var(--hijau);font-size:1.55rem}
 
 /* karya */
 .filter-bar{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:2rem}
@@ -510,10 +498,6 @@ html.gerak [data-reveal].menunggu{opacity:0}
 .kartu-channel.putih:hover{transform:translate(-3px,-3px) rotate(-.5deg);box-shadow:14px 14px 0 var(--hijau)}
 .skill .ikon{transition:transform 200ms var(--ease-back)}
 .skill:hover .ikon{transform:rotate(4deg) scale(1.12)}
-.alur .langkah{transition:transform 160ms var(--ease-back)}
-.alur .langkah:hover{transform:skewX(var(--skew)) translateY(-3px)}
-.panel-hitam{transition:transform 200ms var(--ease-out)}
-.panel-hitam:hover{transform:rotate(0deg) translateY(-4px)}
 .kartu .sampul .play{transition:transform 180ms var(--ease-back)}
 .kartu:hover .sampul .play{transform:scale(1.18) rotate(-8deg)}
 
@@ -921,7 +905,7 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   .pecahan.p6{width:40px;height:20px;right:4%}
   .kartu-channel{padding:1.3rem}
   .kartu-channel h3{font-size:2.55rem}
-  .skill,.item-misi,.panel-hitam{padding:1.15rem}
+  .skill,.item-misi{padding:1.15rem}
   .kartu-visi{box-shadow:8px 8px 0 var(--hijau-terang)}
   .btn{padding:.65rem 1rem;font-size:1.02rem}
   .bar-kembali{padding-right:calc(.9rem + 116px + env(safe-area-inset-right,0px))}
@@ -1073,8 +1057,7 @@ html.hemat .menu button:hover .huruf,html.hemat .menu button:focus-visible .huru
 html.hemat .btn,html.hemat .chip,html.hemat .kartu,html.hemat .kartu-channel,
 html.hemat .item-misi{transition:transform 160ms var(--ease-out)}
 @media (hover:none){
-  html.hemat .kartu:hover,html.hemat .kartu-channel:hover,html.hemat .skill:hover,
-  html.hemat .panel-hitam:hover{transform:none}
+  html.hemat .kartu:hover,html.hemat .kartu-channel:hover,html.hemat .skill:hover{transform:none}
   html.hemat .item-misi:hover{transform:rotate(-.8deg)}
   html.hemat .item-misi:nth-child(even):hover{transform:rotate(.8deg)}
 }
@@ -1293,25 +1276,7 @@ html.hemat-plus .kartu-lainnya .pita-lainnya{animation:none}
       <p class="lead lead-cerita">IRGY F.S — Lahir dan besar di Balikpapan, siswa SMK jurusan Akuntansi yang merintis bisnis game sejak SMP.</p>
       <p>Sejak umur 14 tahun di bangku kelas 9, saya sudah menghasilkan uang sendiri dari bisnis jual beli jasa dan item game di Roblox dan Free Fire. Item saya beli dari platform dan komunitas, lalu saya jual kembali di platform, komunitas, dan marketplace. Hasilnya tidak saya habiskan: saya putar lagi menjadi modal, hingga terbeli laptop dan HP dari keringat sendiri.</p>
       <p>Bagian tersulitnya adalah ketika harga item mengalami penurunan — stok sudah terlanjur dibeli, pasar bergerak turun. Dari situ saya belajar membaca pasar, mengatur modal, dan tidak panik. Sekarang, dengan laptop dan skill yang terus diasah, saya merintis langkah berikutnya di dunia game dan konten.</p>
-      <div class="alur" aria-label="Alur produksi">
-        <span class="langkah"><span>Ide</span></span><span class="panah" aria-hidden="true">→</span>
-        <span class="langkah"><span>Naskah</span></span><span class="panah" aria-hidden="true">→</span>
-        <span class="langkah"><span>Edit</span></span><span class="panah" aria-hidden="true">→</span>
-        <span class="langkah"><span>QC</span></span><span class="panah" aria-hidden="true">→</span>
-        <span class="langkah puncak"><span>Terbit ★</span></span>
-      </div>
     </div>
-    <aside class="panel-hitam">
-      <h3 class="poster">Standar Karyaku</h3>
-      <ul>
-        <li>Hook “kok bisa?!” sejak detik pertama</li>
-        <li>Fakta terverifikasi, bukan karangan</li>
-        <li>Animasi hidup — tidak ada frame mematung</li>
-        <li>Subtitle karaoke kata per kata</li>
-        <li>Satu video 40–60 detik, cerita panjang dipecah jadi part</li>
-        <li>Ditutup ajakan komen + subscribe</li>
-      </ul>
-    </aside>
   </div>
 </section>
   </div>
@@ -2269,7 +2234,7 @@ html.hemat-plus .kartu-lainnya .pita-lainnya{animation:none}
     document.documentElement.classList.add("gerak");
     var targetReveal = document.querySelectorAll(
       ".judul-bagian,.subjudul-misi,.kartu,.kartu-channel,.skill," +
-      ".kartu-visi,.item-misi,.panel-hitam,.alur,.filter-bar," +
+      ".kartu-visi,.item-misi,.filter-bar," +
       ".tentang-grid > div > p,.kontak h2,.kontak p,.kontak .tombol-baris");
     var menunggu = [];
     function tampilkan(el, urutan){
@@ -2367,17 +2332,6 @@ html.hemat-plus .kartu-lainnya .pita-lainnya{animation:none}
   "IRGY F.S — Lahir dan besar di Balikpapan, siswa SMK jurusan Akuntansi yang merintis bisnis game sejak SMP.": "IRGY F.S — Born and raised in Balikpapan, a vocational high school student majoring in Accounting who has been building a gaming business since junior high.",
   "Sejak umur 14 tahun di bangku kelas 9, saya sudah menghasilkan uang sendiri dari bisnis jual beli jasa dan item game di Roblox dan Free Fire. Item saya beli dari platform dan komunitas, lalu saya jual kembali di platform, komunitas, dan marketplace. Hasilnya tidak saya habiskan: saya putar lagi menjadi modal, hingga terbeli laptop dan HP dari keringat sendiri.": "At 14, back in 9th grade, I was already earning my own money buying and selling gaming services and items in Roblox and Free Fire. I bought items from platforms and communities, then sold them back on platforms, in communities, and on marketplaces. I didn't blow the earnings: I rolled them back into capital, until I had bought a laptop and a phone through my own hard work.",
   "Bagian tersulitnya adalah ketika harga item mengalami penurunan — stok sudah terlanjur dibeli, pasar bergerak turun. Dari situ saya belajar membaca pasar, mengatur modal, dan tidak panik. Sekarang, dengan laptop dan skill yang terus diasah, saya merintis langkah berikutnya di dunia game dan konten.": "The hardest part was when item prices dropped — the stock was already bought, and the market kept moving down. That taught me to read the market, manage my capital, and stay calm. Now, with a laptop and skills I keep sharpening, I'm building my next step in gaming and content.",
-  "Alur produksi": "Production flow",
-  "Ide": "Idea",
-  "Naskah": "Script",
-  "Terbit ★": "Publish ★",
-  "Standar Karyaku": "My Work Standards",
-  "Hook “kok bisa?!” sejak detik pertama": "A “how is that possible?!” hook from the first second",
-  "Fakta terverifikasi, bukan karangan": "Verified facts, never made up",
-  "Animasi hidup — tidak ada frame mematung": "Living animation — no frozen frames",
-  "Subtitle karaoke kata per kata": "Word-by-word karaoke subtitles",
-  "Satu video 40–60 detik, cerita panjang dipecah jadi part": "One video runs 40–60 seconds; longer stories split into parts",
-  "Ditutup ajakan komen + subscribe": "Ends with a comment + subscribe call",
   "Karya": "Selected",
   "Pilihan": "Works",
   "Video yang sudah tayang bisa langsung ditonton — plus karya lainnya yang memang tidak saya publish. Saring berdasarkan channel-nya.": "Videos that are already live are ready to watch — plus other work that I intentionally don't publish. Filter them by channel.",
