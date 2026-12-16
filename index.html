@@ -47,10 +47,16 @@
 /* MODE EDIT hero: pengaturan geser/besar-kecil CEO tersimpan di
    localStorage perangkat ini, terpisah tampilan HP (<=600px) dan
    desktop. Dibaca sedini mungkin supaya komposisi langsung tampil
-   sesuai pengaturan tanpa melompat setelah halaman dimuat. */
+   sesuai pengaturan tanpa melompat setelah halaman dimuat.
+   Komposisi yang disetujui CEO ("bagus gini terapin": menu zigzag
+   acak mengisi kiri, nama IRGY F.S besar tengah atas, strip
+   diagonal, karakter kanan berlabel IRGY F.S ★ KREATOR) adalah
+   nilai bawaan CSS untuk semua pengunjung; kunci dinaikkan ke v2
+   supaya pengaturan lama (v1) di perangkat CEO tidak menimpanya. */
 (function(){
   try{
-    var data = JSON.parse(localStorage.getItem("irgy-edit-hero-v1") || "{}");
+    localStorage.removeItem("irgy-edit-hero-v1");
+    var data = JSON.parse(localStorage.getItem("irgy-edit-hero-v2") || "{}");
     var mode = window.innerWidth <= 600 ? "hp" : "desktop";
     var set = data[mode] || {};
     var akar = document.documentElement;
@@ -2161,6 +2167,103 @@ html[lang="en"] .menu li:nth-child(6){--skala:1;
   .hero-isi{grid-template-columns:1.25fr .75fr;padding-top:.6rem;
     padding-left:calc(clamp(1.4rem,4vw,2.6rem) + env(safe-area-inset-left,0px))}
 }
+/* ============================================================
+   KOMPOSISI PERMANEN HASIL EDIT CEO ("bagus gini terapin")
+   Screenshot desktop CEO adalah hasil ia membetulkan sendiri
+   lewat mode EDIT, BUKAN posisi bawaan lama — jadi posisi/
+   ukuran hasil editannya yang dijadikan bawaan permanen
+   untuk semua pengunjung (tanpa bergantung localStorage;
+   kunci mode EDIT dinaikkan ke v2 supaya edit lama di
+   perangkat CEO tidak menimpa komposisi ini). Patokan
+   relatif screenshot: judul besar tengah atas x38-66%,
+   01 TENTANG x6-28%, 02 KARYA x43-55%, 03 CHANNEL x3-23%,
+   04 SKILL x47-56%, 05 VISI & MISI x9-30%, 06 KONTAK
+   x34-48%, strip diagonal x58-66%, karakter besar kanan
+   x70-92% dengan label kreator menimpa badannya x67-86%.
+   HP/tablet disesuaikan proporsional agar terasa sama.
+   Mode EDIT tetap bisa menggeser dari titik awal ini.
+   ============================================================ */
+.hero-isi{grid-template-columns:minmax(0,1fr) min(27.5rem,49dvh)
+    clamp(0px,calc(3vw - 2dvh),2rem)}
+.nama-irgy{margin-left:11vw}
+.menu li:nth-child(1){--skala:1.12;margin-left:4.2vw}
+.menu li:nth-child(2){margin-left:max(0px,calc(56vw - 2.9em))}
+.menu li:nth-child(3){--skala:1.06;margin-left:1.6vw}
+.menu li:nth-child(4){--skala:.94;
+  margin-left:max(0px,calc(58vw - 2.3em))}
+.menu li:nth-child(5){margin-left:8vw}
+.menu li:nth-child(6){--skala:.98;
+  margin-left:max(0px,calc(54vw - 3.6em))}
+html[lang="en"] .menu li:nth-child(1){margin-left:5vw}
+html[lang="en"] .menu li:nth-child(2){
+  margin-left:max(0px,calc(56vw - 3em))}
+/* 05 EN "VISION & MISSION": pola huruf dirapikan di JS
+   (jarak positif, rotasi/baseline kecil, spasi kata jelas);
+   di sini ukurannya dijaga supaya terbaca penuh dan tidak
+   menyentuh strip/karakter, posisi kirinya tetap. */
+html[lang="en"] .menu li:nth-child(5){--skala:.9;margin-left:7vw}
+html[lang="en"] .menu li:nth-child(6){--skala:.95;
+  margin-left:max(0px,calc(54vw - 4.4em))}
+.hero-gambar{justify-self:end;width:min(27.5rem,49dvh)}
+.hero-gambar figcaption{left:2%;right:auto;bottom:11%;
+  font-size:1.05rem;padding:.6rem 1.1rem}
+.ticker{right:34%}
+@media (max-width:900px){
+  .hero-isi{grid-template-columns:1.22fr .78fr}
+  .nama-irgy{margin-left:6vw}
+  .menu li:nth-child(1){margin-left:3vw}
+  .menu li:nth-child(2){margin-left:max(0px,calc(50vw - 2.9em))}
+  .menu li:nth-child(3){--skala:.96;margin-left:1.2vw}
+  .menu li:nth-child(4){margin-left:max(0px,calc(53vw - 2.3em))}
+  .menu li:nth-child(5){margin-left:5vw}
+  .menu li:nth-child(6){margin-left:max(0px,calc(52vw - 3.6em))}
+  html[lang="en"] .menu li:nth-child(1){margin-left:7vw}
+  html[lang="en"] .menu li:nth-child(5){--skala:.64;margin-left:2vw}
+  html[lang="en"] .menu li:nth-child(6){
+    margin-left:max(0px,calc(52vw - 4.4em))}
+  .hero-gambar{width:min(40vw,50dvh,22rem)}
+  .hero-gambar figcaption{left:-4%;bottom:9%;font-size:.92rem}
+  .ticker{right:33%}
+}
+@media (max-width:600px){
+  .hero-isi{grid-template-columns:1.28fr .72fr}
+  .nama-irgy{margin-left:0}
+  .menu li:nth-child(1){margin-left:4vw}
+  .menu li:nth-child(2){margin-left:max(0px,calc(60vw - 2.9em))}
+  .menu li:nth-child(3){--skala:.94;margin-left:1.5vw}
+  .menu li:nth-child(4){margin-left:max(0px,calc(55.5vw - 2.3em))}
+  .menu li:nth-child(5){margin-left:3vw}
+  .menu li:nth-child(6){margin-left:max(0px,calc(43.5vw - 3.6em))}
+  html[lang="en"] .menu li:nth-child(1){margin-left:8vw}
+  html[lang="en"] .menu li:nth-child(2){
+    margin-left:max(0px,calc(60vw - 3em))}
+  html[lang="en"] .menu li:nth-child(4){
+    margin-left:max(0px,calc(49vw - 2.3em))}
+  html[lang="en"] .menu li:nth-child(5){--skala:.53;margin-left:0}
+  html[lang="en"] .menu li:nth-child(6){--skala:.72;margin-left:2vw}
+  .hero-gambar{width:44vw;margin-right:-1vw}
+  .hero-gambar figcaption{left:-6%;bottom:5%;font-size:.8rem;
+    padding:.45rem .7rem}
+  .ticker{right:27%}
+}
+@media (min-width:901px) and (max-height:560px){
+  .hero-isi{grid-template-columns:minmax(0,1fr) min(24rem,58dvh)
+    clamp(0px,calc(3vw - 2dvh),2rem)}
+}
+@media (max-width:900px) and (max-height:560px){
+  .hero-isi{grid-template-columns:1.25fr .75fr}
+}
+@media (max-height:560px){
+  .menu li:nth-child(2){margin-left:max(0px,calc(52vw - 2.9em))}
+  .menu li:nth-child(4){margin-left:max(0px,calc(54vw - 2.3em))}
+  .menu li:nth-child(6){margin-left:max(0px,calc(50vw - 3.6em))}
+  html[lang="en"] .menu li:nth-child(2){
+    margin-left:max(0px,calc(52vw - 3em))}
+  html[lang="en"] .menu li:nth-child(5){--skala:.9;margin-left:7vw}
+  html[lang="en"] .menu li:nth-child(6){
+    margin-left:max(0px,calc(50vw - 4.4em))}
+  .hero-gambar{width:min(24rem,34vw,58dvh)}
+}
 </style>
 </head>
 <body>
@@ -2725,6 +2828,15 @@ html[lang="en"] .menu li:nth-child(6){--skala:1;
      sebagian outline, sesekali kotak hitam/putih miring (maks 2 per kata). */
   function ransom(el, teks, mode){
     var acak = mode === "acak", lembut = mode === "lembut";
+    /* 05 EN "VISION & MISSION" (teks menu terpanjang): pola
+       acak biasa membuat "& MISSION" bertabrakan/menumpuk dan
+       sulit dibaca, jadi khusus teks ini polanya dirapikan —
+       ukuran huruf nyaris seragam, rotasi dan naik-turun
+       baseline kecil, jarak antar huruf selalu positif, spasi
+       antar kata diperlebar jelas, "&" polos tanpa kotak/
+       outline, dan maks 1 huruf berkotak. Tetap terasa acak
+       seperti menu lain, tapi terbaca penuh. */
+    var rapi = teks === "VISION & MISSION";
     var benih = 2166136261;
     for(var k = 0; k < teks.length; k++){ benih ^= teks.charCodeAt(k); benih = Math.imul(benih, 16777619); }
     function rand(){
@@ -2736,14 +2848,22 @@ html[lang="en"] .menu li:nth-child(6){--skala:1;
     var jumlahKotak = 0, jumlahGaris = 0;
     el.textContent = "";
     teks.split("").forEach(function(ch, i){
-      if(ch === " "){ el.appendChild(document.createTextNode("\u00A0")); return; }
+      if(ch === " "){
+        if(rapi){
+          var ruang = document.createElement("span");
+          ruang.style.display = "inline-block";
+          ruang.style.width = "0.34em";
+          el.appendChild(ruang);
+        } else el.appendChild(document.createTextNode("\u00A0"));
+        return;
+      }
       var s = document.createElement("span");
       var kelas = "huruf";
       if(ch === "."){ kelas += " titik"; }
-      else if(acak && i > 0){
+      else if(acak && i > 0 && !(rapi && ch === "&")){
         var r = rand();
-        if(r < 0.17 && jumlahGaris < 2){ kelas += " garis"; jumlahGaris++; }
-        else if(r < 0.34 && jumlahKotak < 2){
+        if(r < 0.17 && jumlahGaris < (rapi ? 1 : 2)){ kelas += " garis"; jumlahGaris++; }
+        else if(r < 0.34 && jumlahKotak < (rapi ? 1 : 2)){
           kelas += rand() < 0.5 ? " kotak-hitam" : " kotak-putih"; jumlahKotak++;
         }
       } else if(!acak && !lembut && Math.random() < 0.26){
@@ -2752,13 +2872,20 @@ html[lang="en"] .menu li:nth-child(6){--skala:1;
       s.className = kelas;
       s.textContent = ch;
       var titik = ch === ".";
-      var putar = titik ? "0" : (acak ? rand()*16 - 8 : lembut ? rand()*7 - 3.5 : rand()*14 - 7).toFixed(1);
-      var geser = titik ? "0" : (acak ? rand()*0.18 - 0.09 : lembut ? rand()*0.08 - 0.04 : rand()*0.14 - 0.07).toFixed(3);
+      var putar = titik ? "0" : (rapi ? rand()*8 - 4 : acak ? rand()*16 - 8 : lembut ? rand()*7 - 3.5 : rand()*14 - 7).toFixed(1);
+      var geser = titik ? "0" : (rapi ? rand()*0.07 - 0.035 : acak ? rand()*0.18 - 0.09 : lembut ? rand()*0.08 - 0.04 : rand()*0.14 - 0.07).toFixed(3);
       s.style.setProperty("--putar", putar + "deg");
       s.style.setProperty("--geser", geser + "em");
       if(acak && !titik){
-        s.style.setProperty("--skala", (0.82 + rand()*0.36).toFixed(2));
-        s.style.setProperty("--jarak", (rand()*0.09 - 0.02).toFixed(3) + "em");
+        if(rapi){
+          s.style.setProperty("--skala",
+            (ch === "&" ? 0.88 : 0.94 + rand()*0.12).toFixed(2));
+          s.style.setProperty("--jarak",
+            (ch === "&" ? 0.05 : 0.02 + rand()*0.03).toFixed(3) + "em");
+        } else {
+          s.style.setProperty("--skala", (0.82 + rand()*0.36).toFixed(2));
+          s.style.setProperty("--jarak", (rand()*0.09 - 0.02).toFixed(3) + "em");
+        }
       }
       s.style.setProperty("--i", i);
       el.appendChild(s);
@@ -3893,7 +4020,9 @@ html[lang="en"] .menu li:nth-child(6){--skala:1;
    ============================================================ */
 (function(){
   "use strict";
-  var KUNCI = "irgy-edit-hero-v1";
+  /* v2: komposisi zigzag yang disetujui CEO jadi bawaan permanen;
+     pengaturan v1 lama sengaja tidak dibaca lagi. */
+  var KUNCI = "irgy-edit-hero-v2";
   var ELEMEN = ["judul", "menu", "karakter", "strip"];
   var BATAS = {x: [-200, 200], y: [-160, 160], skala: [40, 180], rot: [-35, 35]};
 
