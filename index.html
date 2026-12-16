@@ -1732,6 +1732,66 @@ html[lang="en"] .menu button.menu-panjang{font-size:min(5.2rem,7.2vw,8.6dvh)}
   .hero-gambar figcaption{left:-6%;bottom:8%}
   .ticker{right:36%}
 }
+/* ============================================================
+   KOMPOSISI AWAL: MENU KIRI DIKIT, KARAKTER RAPAT (arahan CEO)
+   "menu kiri dikit lagi dan karakter nya aku mau kyk yang awal
+   ga jauh gini": menu digeser sedikit lagi ke kiri, karakter
+   dikembalikan ke ukuran awal yang tidak mendominasi layar
+   dan ditarik rapat ke menu + strip diagonal (celah aman
+   kecil saja dari VISI & MISI / VISION & MISSION), judul
+   IRGY F.S tetap di atas kelompok menu-karakter.
+   Akar label kreator melayang lepas: kotak <img> dulu setinggi
+   baris grid dan selebar kolom, object-fit:contain membuat
+   gambar visualnya lebih sempit dan menempel kanan, sedangkan
+   label menempel di tepi kiri kotak yang kosong. Sekarang
+   lebar figure dibatasi dvh dan img width:100%/height:auto,
+   jadi kotak figure = kotak visual karakter persis; label
+   yang diposisikan dari figure selalu menimpa badan karakter
+   di semua ukuran layar, tidak pernah lepas lagi.
+   ============================================================ */
+.hero-isi{grid-template-columns:minmax(0,30rem) minmax(0,25rem);
+  column-gap:.6rem;
+  padding-right:calc(clamp(2.5rem,4.5vw,4.5rem) + env(safe-area-inset-right,0px));
+  padding-left:calc(clamp(1rem,2.5vw,2.5rem) + env(safe-area-inset-left,0px))}
+.hero-isi>div{transform:translateX(-1rem)}
+.hero-gambar{justify-self:start;align-self:end;height:auto;
+  width:min(25rem,43dvh);margin-right:0}
+.tokoh-bungkus{justify-content:flex-start;height:auto}
+.hero-gambar img{display:block;width:100%;height:auto;max-width:100%;
+  margin-left:0;object-fit:contain;object-position:bottom left}
+.hero-gambar figcaption{left:-.6rem;right:auto;bottom:10%}
+.ticker{right:40.5%}
+@media (max-width:900px){
+  .hero-isi{grid-template-columns:1.22fr .78fr;column-gap:.3rem;
+    padding-right:calc(.9rem + env(safe-area-inset-right,0px));
+    padding-left:calc(clamp(1.2rem,4vw,2.5rem) + env(safe-area-inset-left,0px))}
+  .hero-isi>div{transform:translateX(-.5rem)}
+  .hero-gambar{justify-self:end;width:min(36vw,44dvh,19rem)}
+  .tokoh-bungkus{justify-content:flex-end}
+  .hero-gambar figcaption{left:-10%;bottom:7%}
+  .ticker{right:37%}
+}
+@media (max-width:600px){
+  .hero-isi{grid-template-columns:1.28fr .72fr;gap:.15rem;
+    padding-right:calc(.55rem + env(safe-area-inset-right,0px));
+    padding-left:calc(.55rem + env(safe-area-inset-left,0px))}
+  .hero-isi>div{transform:translateX(-.3rem)}
+  .hero-gambar{justify-self:end;width:38.5vw;margin-right:-.5vw;
+    margin-bottom:-.4rem}
+  .hero-gambar figcaption{left:-14%;right:auto;bottom:5%}
+  .ticker{right:29.5%}
+}
+/* landscape HP pendek: karakter dibatasi tinggi layar supaya
+   tidak raksasa dan labelnya tetap menempel di badannya */
+@media (max-width:900px) and (max-height:560px){
+  .hero-isi{grid-template-columns:1.25fr .75fr;gap:.5rem;
+    padding-left:calc(clamp(2.2rem,8vw,5rem) + env(safe-area-inset-left,0px))}
+  .hero-isi>div{transform:translateX(-.5rem)}
+  .hero-gambar{justify-self:end;width:min(30vw,52dvh);margin-right:0;
+    margin-bottom:0}
+  .hero-gambar figcaption{left:-8%;bottom:7%}
+  .ticker{right:38%}
+}
 </style>
 </head>
 <body>
