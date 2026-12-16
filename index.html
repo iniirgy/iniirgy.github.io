@@ -2065,6 +2065,31 @@ html[lang="en"] .menu li:nth-child(6){--skala:.95;
     margin-left:max(0px,calc(50vw - 4.4em))}
   .hero-gambar{width:min(24rem,34vw,58dvh)}
 }
+/* Geser dikit ke kiri (permintaan CEO): fragmen hitam di atas
+   KARYA, menu 02 KARYA, dan coretan putih di atas KONTAK —
+   ketiganya mundur ±2vw/2% dari posisi permanen di atas,
+   elemen lain tidak berubah. */
+.pecahan.p3{left:50%}
+.coretan-dua{left:43.5%}
+.menu li:nth-child(2){margin-left:max(0px,calc(54vw - 2.9em))}
+html[lang="en"] .menu li:nth-child(2){
+  margin-left:max(0px,calc(54vw - 3em))}
+@media (max-width:900px){
+  .pecahan.p3{left:46%}
+  .coretan-dua{left:36%}
+  .menu li:nth-child(2){margin-left:max(0px,calc(48vw - 2.9em))}
+}
+@media (max-width:600px){
+  .coretan-dua{left:32%}
+  .menu li:nth-child(2){margin-left:max(0px,calc(58vw - 2.9em))}
+  html[lang="en"] .menu li:nth-child(2){
+    margin-left:max(0px,calc(58vw - 3em))}
+}
+@media (max-height:560px){
+  .menu li:nth-child(2){margin-left:max(0px,calc(50vw - 2.9em))}
+  html[lang="en"] .menu li:nth-child(2){
+    margin-left:max(0px,calc(50vw - 3em))}
+}
 </style>
 </head>
 <body>
