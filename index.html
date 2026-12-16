@@ -1377,6 +1377,56 @@ html.hemat-plus .bintang-tentang.bt3,html.hemat-plus .bintang-tentang.bt5{displa
 @media (prefers-reduced-motion:reduce){
   .bintang-tentang{animation:bintangTentangKelip 6.5s ease-in-out infinite alternate!important}
 }
+
+/* ============================================================
+   HP: KARAKTER NAIK DIKIT + JARAK AMAN DARI MENU (arahan CEO)
+   Di HP siku/badan karakter menyentuh huruf 05 VISI & MISI.
+   Perbaikan khusus <=600px, desktop tidak berubah:
+   - karakter sedikit lebih ramping (40vw), digeser ke kanan
+     sampai tepi kanannya nyaris menyentuh tepi layar (tangan
+     tidak terpotong), dan dinaikkan dikit (margin-bottom)
+     dari posisi lamanya yang menempel di atas siluet kota;
+   - menu ditarik sedikit ke kiri (padding + offset ransom
+     diperkecil, font menu/VISI & MISI/EN dikecilkan tipis)
+     tanpa mengecilkan target sentuh (tetap >=46-48px);
+   - strip diagonal digeser ke kanan, parallax karakter dan
+     geser hover menu diperkecil di sentuh, supaya gerak apa
+     pun tidak menutup celah aman ke huruf menu.
+   Hasilnya celah jelas antara huruf menu terpanjang
+   (VISI & MISI / VISION & MISSION, CHANNEL, KONTAK) dan
+   tepi kiri karakter + caption-nya di 320-430px, ID & EN.
+   ============================================================ */
+@media (max-width:600px){
+  .hero-isi{grid-template-columns:1.28fr .72fr;gap:.15rem;
+    padding-right:calc(.55rem + env(safe-area-inset-right,0px));
+    padding-left:calc(.85rem + env(safe-area-inset-left,0px))}
+  .menu button{font-size:min(3.85rem,10.9vw,6.4dvh)}
+  .menu button.menu-panjang{font-size:min(3.55rem,10vw,6.4dvh)}
+  html[lang="en"] .menu button.menu-panjang{font-size:min(2.6rem,6.6vw,6.4dvh)}
+  .menu li:nth-child(2){margin-left:.7rem}
+  .menu li:nth-child(3){margin-left:.2rem}
+  .menu li:nth-child(4){margin-left:.9rem}
+  .menu li:nth-child(5){margin-left:0}
+  .menu li:nth-child(6){margin-left:.55rem}
+  .menu button:hover,.menu button:focus-visible,.menu button.terpilih{
+    transform:translateX(8px) rotate(-1.5deg) skewX(-5deg)}
+  .menu button:active{transform:translateX(5px) rotate(-1.5deg) skewX(-5deg) scale(.97)}
+  .hero-gambar{width:40vw;margin-right:-1.2vw;
+    margin-bottom:clamp(18px,2.8dvh,28px);
+    transform:translate3d(calc(var(--mx)*6px),calc(var(--my)*5px),0)
+      rotate(calc(var(--mx)*1.2deg)) scale(var(--tokoh-skala))}
+  .hero-gambar figcaption{right:.3rem;bottom:2.5%}
+  .ticker{right:24%}
+}
+/* HP pendek (mis. 320x568): rapatkan secukupnya agar KONTAK
+   tidak menyentuh siluet kota/status bar; sentuh tetap >=46px,
+   karakter tetap terangkat dari kota. */
+@media (max-width:600px) and (max-height:640px){
+  .menu{gap:.35rem}
+  .menu button{font-size:min(3.85rem,10.4vw,6dvh);min-height:46px}
+  .hero-gambar{margin-bottom:20px}
+  .hero-gambar figcaption{font-size:.62rem;padding:.32rem .5rem;bottom:1.5%}
+}
 </style>
 </head>
 <body>
