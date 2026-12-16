@@ -1427,6 +1427,137 @@ html.hemat-plus .bintang-tentang.bt3,html.hemat-plus .bintang-tentang.bt5{displa
   .hero-gambar{margin-bottom:20px}
   .hero-gambar figcaption{font-size:.62rem;padding:.32rem .5rem;bottom:1.5%}
 }
+
+/* ============================================================
+   HOVER MENU: BACKGROUND IKUT GERAK (arahan CEO)
+   Ribbon putih di belakang menu terpilih tidak lagi diam
+   setelah muncul: ia masuk menyapu 240ms ease-out sambil
+   sedikit membesar + miring mengikuti huruf, lalu bergoyang
+   pelan seirama gelombang huruf (540ms alternate). Pola
+   halftone + garis diagonal di dalamnya mengalir bolak-balik
+   (lapis <i> di dalam .bg-menu, terpotong clip-path ribbon),
+   dan bayangan keras hijau terang (::before) bergeser
+   menjauh-mendekat di belakangnya. Berlaku untuk hover,
+   fokus keyboard, menu terpilih, dan :active saat ditekan
+   di HP (sebelum transisi lingkaran). Hanya transform +
+   opacity. Amplitudo kecil (geser <=9px, skala <=1.045)
+   supaya ribbon tidak menutupi huruf menu lain/karakter;
+   di HP amplitudonya diperkecil lagi dan posisi karakter
+   tidak diubah sama sekali.
+   ============================================================ */
+.menu button{isolation:isolate;
+  --bg-ayun-x:9px;--bg-ayun-y:-3px;
+  --bg-skala-x:1.045;--bg-skala-y:1.085;
+  --bg-bayang-x:15px;--bg-bayang-y:11px;
+  --pola-x:16px}
+.menu li{--bg-inset:4% -5% 0 -7%;
+  --bg-clip:polygon(0 14%,4% 4%,38% 9%,71% 0,96% 6%,100% 34%,97% 72%,100% 92%,72% 100%,40% 94%,8% 100%,0 84%,2% 48%)}
+.menu li:nth-child(even){--bg-inset:8% -3% -2% -5%;
+  --bg-clip:polygon(2% 0,34% 7%,66% 2%,98% 10%,100% 46%,95% 80%,99% 100%,64% 93%,30% 100%,3% 92%,0 58%,4% 26%)}
+.menu li:nth-child(3n){--bg-inset:2% -6% 4% -4%;
+  --bg-clip:polygon(0 6%,28% 0,58% 8%,92% 2%,100% 30%,96% 64%,100% 88%,78% 100%,44% 92%,12% 98%,0 76%,3% 38%)}
+/* bayangan keras: lapis paling belakang */
+.menu button::before{inset:var(--bg-inset);clip-path:var(--bg-clip);
+  background:var(--hijau-terang);z-index:-2;opacity:0;
+  transform:translate(2px,2px) rotate(-1.5deg) skewX(3deg) scale(0,.92);
+  transform-origin:left center;
+  transition:transform 220ms var(--ease-out),opacity 160ms var(--ease-out)}
+/* ribbon putih + pola mengalir di dalamnya */
+.menu button .bg-menu{position:absolute;inset:var(--bg-inset);z-index:-1;
+  background:var(--putih);clip-path:var(--bg-clip);overflow:hidden;
+  pointer-events:none;opacity:0;
+  transform:translate(-4px,2px) rotate(-2.2deg) skewX(4deg) scale(0,.92);
+  transform-origin:left center;
+  transition:transform 220ms var(--ease-out),opacity 160ms var(--ease-out)}
+.menu button .bg-menu i{position:absolute;inset:-55% -22%;display:block;opacity:.9;
+  background-image:
+    radial-gradient(rgba(14,107,69,.22) 1.6px,transparent 1.7px),
+    repeating-linear-gradient(115deg,transparent 0 18px,rgba(61,220,116,.16) 18px 26px,transparent 26px 44px);
+  background-size:11px 11px,auto;
+  transform:translate3d(calc(var(--pola-x)*-1),6px,0)}
+@keyframes bgMenuMasuk{
+  0%{opacity:.35;transform:translate(-6px,2px) rotate(-2.4deg) skewX(4deg) scale(0,.92)}
+  65%{opacity:1;transform:translate(calc(var(--bg-ayun-x)*.85),var(--bg-ayun-y)) rotate(-.8deg) skewX(2deg)
+    scale(calc(var(--bg-skala-x) + .012),calc(var(--bg-skala-y) + .015))}
+  100%{opacity:1;transform:translate(calc(var(--bg-ayun-x)*.35),0) rotate(-1.4deg) skewX(3deg)
+    scale(calc(var(--bg-skala-x) - .018),calc(var(--bg-skala-y) - .03))}}
+@keyframes bgMenuGoyang{
+  from{opacity:1;transform:translate(calc(var(--bg-ayun-x)*.3),1px) rotate(-1.7deg) skewX(3deg)
+    scale(calc(var(--bg-skala-x) - .022),calc(var(--bg-skala-y) - .04))}
+  to{opacity:1;transform:translate(var(--bg-ayun-x),var(--bg-ayun-y)) rotate(-.85deg) skewX(1.6deg)
+    scale(var(--bg-skala-x),var(--bg-skala-y))}}
+@keyframes bgBayangMasuk{
+  0%{opacity:0;transform:translate(0,0) rotate(-2.4deg) skewX(4deg) scale(0,.92)}
+  65%{opacity:1;transform:translate(calc(var(--bg-bayang-x)*.9),calc(var(--bg-bayang-y)*.9)) rotate(-.8deg) skewX(2deg)
+    scale(calc(var(--bg-skala-x) + .01),calc(var(--bg-skala-y) + .012))}
+  100%{opacity:1;transform:translate(calc(var(--bg-bayang-x)*.62),calc(var(--bg-bayang-y)*.62)) rotate(-1.4deg) skewX(3deg)
+    scale(calc(var(--bg-skala-x) - .02),calc(var(--bg-skala-y) - .032))}}
+@keyframes bgBayangGoyang{
+  from{opacity:1;transform:translate(calc(var(--bg-bayang-x)*.55),calc(var(--bg-bayang-y)*.55)) rotate(-1.7deg) skewX(3deg)
+    scale(calc(var(--bg-skala-x) - .025),calc(var(--bg-skala-y) - .042))}
+  to{opacity:1;transform:translate(var(--bg-bayang-x),var(--bg-bayang-y)) rotate(-.85deg) skewX(1.6deg)
+    scale(var(--bg-skala-x),var(--bg-skala-y))}}
+@keyframes bgPolaAlir{
+  from{transform:translate3d(calc(var(--pola-x)*-1),6px,0)}
+  to{transform:translate3d(var(--pola-x),-6px,0)}}
+.menu button:hover .bg-menu,.menu button:focus-visible .bg-menu,
+.menu button:active .bg-menu,.menu button.terpilih .bg-menu{
+  opacity:1;animation:bgMenuMasuk 240ms var(--ease-out) both,
+    bgMenuGoyang 540ms ease-in-out 240ms infinite alternate}
+.menu button:hover::before,.menu button:focus-visible::before,
+.menu button:active::before,.menu button.terpilih::before{
+  opacity:1;animation:bgBayangMasuk 240ms var(--ease-out) both,
+    bgBayangGoyang 540ms ease-in-out 240ms infinite alternate}
+.menu button:hover .bg-menu i,.menu button:focus-visible .bg-menu i,
+.menu button:active .bg-menu i,.menu button.terpilih .bg-menu i{
+  animation:bgPolaAlir 1.08s ease-in-out infinite alternate}
+/* HP: amplitudo diperkecil, celah aman ke karakter tetap utuh */
+@media (max-width:600px){
+  .menu button{--bg-ayun-x:4px;--bg-ayun-y:-2px;
+    --bg-skala-x:1.02;--bg-skala-y:1.05;
+    --bg-bayang-x:9px;--bg-bayang-y:7px;--pola-x:9px}
+}
+/* mode hemat: gerakan disederhanakan (lebih kecil & lambat),
+   pola lebih samar; hemat-plus pola diam */
+html.hemat .menu button{--bg-ayun-x:4px;--bg-ayun-y:-2px;
+  --bg-skala-x:1.025;--bg-skala-y:1.05;
+  --bg-bayang-x:9px;--bg-bayang-y:7px;--pola-x:9px}
+html.hemat .menu button:hover .bg-menu,html.hemat .menu button:focus-visible .bg-menu,
+html.hemat .menu button:active .bg-menu,html.hemat .menu button.terpilih .bg-menu{
+  animation:bgMenuMasuk 200ms var(--ease-out) both,
+    bgMenuGoyang 780ms ease-in-out 200ms infinite alternate}
+html.hemat .menu button:hover::before,html.hemat .menu button:focus-visible::before,
+html.hemat .menu button:active::before,html.hemat .menu button.terpilih::before{
+  animation:bgBayangMasuk 200ms var(--ease-out) both,
+    bgBayangGoyang 780ms ease-in-out 200ms infinite alternate}
+html.hemat .menu button .bg-menu i{opacity:.6}
+html.hemat .menu button:hover .bg-menu i,html.hemat .menu button:focus-visible .bg-menu i,
+html.hemat .menu button:active .bg-menu i,html.hemat .menu button.terpilih .bg-menu i{
+  animation:bgPolaAlir 1.7s ease-in-out infinite alternate}
+html.hemat-plus .menu button:hover .bg-menu i,html.hemat-plus .menu button:focus-visible .bg-menu i,
+html.hemat-plus .menu button:active .bg-menu i,html.hemat-plus .menu button.terpilih .bg-menu i{
+  animation:none}
+/* reduced-motion: versi lebih pelan & lembut tapi tetap terlihat
+   (mengalahkan animation/transition:none global, sejalan
+   pengecualian ambient lain atas permintaan CEO) */
+@media (prefers-reduced-motion:reduce){
+  .menu button{--bg-ayun-x:3px;--bg-ayun-y:-1px;
+    --bg-skala-x:1.015;--bg-skala-y:1.035;
+    --bg-bayang-x:8px;--bg-bayang-y:6px;--pola-x:7px}
+  .menu button::before,.menu button .bg-menu{
+    transition:transform 300ms var(--ease-out),opacity 220ms var(--ease-out)!important}
+  .menu button:hover .bg-menu,.menu button:focus-visible .bg-menu,
+  .menu button:active .bg-menu,.menu button.terpilih .bg-menu{
+    animation:bgMenuMasuk 300ms var(--ease-out) both,
+      bgMenuGoyang 980ms ease-in-out 300ms infinite alternate!important}
+  .menu button:hover::before,.menu button:focus-visible::before,
+  .menu button:active::before,.menu button.terpilih::before{
+    animation:bgBayangMasuk 300ms var(--ease-out) both,
+      bgBayangGoyang 980ms ease-in-out 300ms infinite alternate!important}
+  .menu button:hover .bg-menu i,.menu button:focus-visible .bg-menu i,
+  .menu button:active .bg-menu i,.menu button.terpilih .bg-menu i{
+    animation:bgPolaAlir 2s ease-in-out infinite alternate!important}
+}
 </style>
 </head>
 <body>
@@ -1486,17 +1617,17 @@ html.hemat-plus .bintang-tentang.bt3,html.hemat-plus .bintang-tentang.bt5{displa
       <nav aria-label="Menu utama">
         <ul class="menu" id="menuUtama">
           <li><button type="button" data-target="tentang" data-no="01" aria-label="01 Tentang" aria-current="true"
-            data-status="Kenalan dulu sama Irgy F.S" data-sub="Ketuk untuk membuka layarnya"><span class="no" aria-hidden="true">01</span><span data-ransom="acak" aria-hidden="true">TENTANG</span></button></li>
+            data-status="Kenalan dulu sama Irgy F.S" data-sub="Ketuk untuk membuka layarnya"><span class="bg-menu" aria-hidden="true"><i></i></span><span class="no" aria-hidden="true">01</span><span data-ransom="acak" aria-hidden="true">TENTANG</span></button></li>
           <li><button type="button" data-target="karya" data-no="02" aria-label="02 Karya"
-            data-status="Lihat karya pilihan" data-sub="Ketuk untuk membuka layarnya"><span class="no" aria-hidden="true">02</span><span data-ransom="acak" aria-hidden="true">KARYA</span></button></li>
+            data-status="Lihat karya pilihan" data-sub="Ketuk untuk membuka layarnya"><span class="bg-menu" aria-hidden="true"><i></i></span><span class="no" aria-hidden="true">02</span><span data-ransom="acak" aria-hidden="true">KARYA</span></button></li>
           <li><button type="button" data-target="channel" data-no="03" aria-label="03 Channel"
-            data-status="Tiga channel, satu kreator" data-sub="Ketuk untuk membuka layarnya"><span class="no" aria-hidden="true">03</span><span data-ransom="acak" aria-hidden="true">CHANNEL</span></button></li>
+            data-status="Tiga channel, satu kreator" data-sub="Ketuk untuk membuka layarnya"><span class="bg-menu" aria-hidden="true"><i></i></span><span class="no" aria-hidden="true">03</span><span data-ransom="acak" aria-hidden="true">CHANNEL</span></button></li>
           <li><button type="button" data-target="skill" data-no="04" aria-label="04 Skill"
-            data-status="Keahlian di balik layar" data-sub="Ketuk untuk membuka layarnya"><span class="no" aria-hidden="true">04</span><span data-ransom="acak" aria-hidden="true">SKILL</span></button></li>
+            data-status="Keahlian di balik layar" data-sub="Ketuk untuk membuka layarnya"><span class="bg-menu" aria-hidden="true"><i></i></span><span class="no" aria-hidden="true">04</span><span data-ransom="acak" aria-hidden="true">SKILL</span></button></li>
           <li><button type="button" class="menu-panjang" data-target="visi-misi" data-no="05" aria-label="05 Visi &amp; Misi"
-            data-status="Visi &amp; misi merintis di dunia game" data-sub="Ketuk untuk membuka layarnya"><span class="no" aria-hidden="true">05</span><span data-ransom="acak" aria-hidden="true">VISI &amp; MISI</span></button></li>
+            data-status="Visi &amp; misi merintis di dunia game" data-sub="Ketuk untuk membuka layarnya"><span class="bg-menu" aria-hidden="true"><i></i></span><span class="no" aria-hidden="true">05</span><span data-ransom="acak" aria-hidden="true">VISI &amp; MISI</span></button></li>
           <li><button type="button" data-target="kontak" data-no="06" aria-label="06 Kontak"
-            data-status="Mampir dan nonton karyanya" data-sub="Ketuk untuk membuka layarnya"><span class="no" aria-hidden="true">06</span><span data-ransom="acak" aria-hidden="true">KONTAK</span></button></li>
+            data-status="Mampir dan nonton karyanya" data-sub="Ketuk untuk membuka layarnya"><span class="bg-menu" aria-hidden="true"><i></i></span><span class="no" aria-hidden="true">06</span><span data-ransom="acak" aria-hidden="true">KONTAK</span></button></li>
         </ul>
       </nav>
     </div>
@@ -1976,41 +2107,78 @@ html.hemat-plus .bintang-tentang.bt3,html.hemat-plus .bintang-tentang.bt5{displa
     o.connect(g); g.connect(gainUtama);
     o.start(t); o.stop(t + dur + 0.05);
   }
+  /* Bunyi hover menu pilihan CEO nomor 3: blip dua nada.
+     Nada segitiga 880Hz selama 0,09 detik, lalu nada segitiga
+     1320Hz selama 0,12 detik yang mulai 0,07 detik setelah
+     nada pertama; envelope sin halus naik-turun, volume kecil.
+     Sama untuk hover desktop, fokus keyboard, dan tekan menu
+     di HP; di-throttle 140ms supaya menyapu banyak menu tidak
+     jadi beruntun. Hanya bunyi setelah interaksi pertama
+     pengguna (audioCtx lahir dari pointerdown/keydown; hover
+     sebelum itu diam sesuai aturan autoplay browser). */
   function bunyiHover(){
     var kini = Date.now();
-    if(!audioCtx || kini - hoverTerakhir < 90) return;
+    if(!audioCtx || kini - hoverTerakhir < 140) return;
     hoverTerakhir = kini;
-    nada(740, 990, 0.07, "sine", 0.16);
+    var mainkan = function(){
+      var t = audioCtx.currentTime;
+      [[880, 0, 0.09], [1320, 0.07, 0.12]].forEach(function(n){
+        var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = "triangle";
+        o.frequency.setValueAtTime(n[0], t + n[1]);
+        var kurva = new Float32Array(33);
+        for(var i = 0; i < kurva.length; i++){
+          kurva[i] = 0.42 * Math.sin(Math.PI * i / (kurva.length - 1));
+        }
+        g.gain.setValueCurveAtTime(kurva, t + n[1], n[2]);
+        o.connect(g); g.connect(gainUtama);
+        o.start(t + n[1]); o.stop(t + n[1] + n[2] + 0.02);
+      });
+    };
+    if(audioCtx.state === "running") mainkan();
+    else if(audioCtx.resume) audioCtx.resume().then(mainkan).catch(function(){});
   }
   function bunyiPilih(){ nada(523, 784, 0.12, "triangle", 0.5); nada(1046, 1318, 0.1, "sine", 0.22, 0.05); }
   function bunyiKembali(){ nada(784, 523, 0.13, "triangle", 0.45); }
   function bunyiKlik(){ nada(660, 880, 0.08, "triangle", 0.32); }
-  var bufferNoise = null;
+  /* Bunyi transisi lingkaran pilihan CEO nomor 4: whoosh kecil.
+     Noise putih 0,25 detik dilewatkan lowpass sederhana
+     one-pole 0,82 (y = 0,82*y + 0,18*noise), envelope sin
+     naik-turun. Bunyi mulai di awal sapuan lingkaran, lalu
+     selesai jauh sebelum animasi ±1,15 detik berakhir, jadi
+     terasa menyatu tanpa mendominasi. Buffer dibuat sekali
+     dan dinormalisasi supaya volume konsisten tiap transisi. */
+  var bufferWhoosh = null;
   function bunyiWhoosh(){
     if(!buatAudio()) return;
-    var dur = 0.68, t = audioCtx.currentTime;
-    if(!bufferNoise){
-      bufferNoise = audioCtx.createBuffer(1, Math.floor(audioCtx.sampleRate * dur), audioCtx.sampleRate);
-      var d = bufferNoise.getChannelData(0);
-      for(var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    var dur = 0.25, t = audioCtx.currentTime;
+    if(!bufferWhoosh){
+      bufferWhoosh = audioCtx.createBuffer(1, Math.floor(audioCtx.sampleRate * dur), audioCtx.sampleRate);
+      var d = bufferWhoosh.getChannelData(0), y = 0, puncak = 0, i;
+      for(i = 0; i < d.length; i++){
+        y = 0.82 * y + 0.18 * (Math.random() * 2 - 1);
+        d[i] = y;
+        if(Math.abs(y) > puncak) puncak = Math.abs(y);
+      }
+      if(puncak > 0){
+        var skala = 0.9 / puncak;
+        for(i = 0; i < d.length; i++) d[i] *= skala;
+      }
     }
-    var buf = bufferNoise;
-    var src = audioCtx.createBufferSource(); src.buffer = buf;
-    var f = audioCtx.createBiquadFilter();
-    f.type = "bandpass"; f.Q.value = 1.1;
-    f.frequency.setValueAtTime(380, t);
-    f.frequency.exponentialRampToValueAtTime(2600, t + dur * 0.45);
-    f.frequency.exponentialRampToValueAtTime(500, t + dur);
+    var src = audioCtx.createBufferSource(); src.buffer = bufferWhoosh;
     var g = audioCtx.createGain();
-    g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(0.65, t + dur * 0.35);
-    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-    src.connect(f); f.connect(g); g.connect(gainUtama);
-    src.start(t); src.stop(t + dur);
+    var kurva = new Float32Array(65);
+    for(var j = 0; j < kurva.length; j++){
+      kurva[j] = 0.55 * Math.sin(Math.PI * j / (kurva.length - 1));
+    }
+    g.gain.setValueCurveAtTime(kurva, t, dur);
+    src.connect(g); g.connect(gainUtama);
+    src.start(t); src.stop(t + dur + 0.02);
   }
-  /* audio hanya lahir setelah interaksi pertama (kebijakan autoplay) */
-  ["pointerdown", "keydown"].forEach(function(ev){
-    window.addEventListener(ev, function(){ buatAudio(); }, {once: true});
+  /* audio hanya lahir setelah interaksi pertama (kebijakan autoplay);
+     sentuhan/ketukan berikutnya ikut membangunkan konteks bila tertidur */
+  ["pointerdown", "keydown", "touchstart"].forEach(function(ev){
+    window.addEventListener(ev, function(){ buatAudio(); }, {passive: true});
   });
 
   /* ---- menu utama + status bar ---- */
@@ -2244,7 +2412,22 @@ html.hemat-plus .bintang-tentang.bt3,html.hemat-plus .bintang-tentang.bt5{displa
 
   tombolMenu.forEach(function(btn){
     btn.addEventListener("mouseenter", function(){ pilihMenu(btn); bunyiHover(); });
-    btn.addEventListener("focus", function(){ pilihMenu(btn); });
+    /* fokus keyboard (Tab) ikut berbunyi blip yang sama;
+       :focus-visible membedakannya dari fokus akibat klik
+       mouse/sentuh supaya bunyinya tidak dobel */
+    btn.addEventListener("focus", function(){
+      pilihMenu(btn);
+      try{ if(btn.matches(":focus-visible")) bunyiHover(); }catch(e){}
+    });
+    /* HP: disentuh/ditekan langsung terpilih (ribbon background
+       bergerak saat :active) + bunyi blip yang sama, sebelum
+       klik menjalankan transisi lingkaran */
+    btn.addEventListener("pointerdown", function(e){
+      if(e.pointerType === "mouse") return;
+      buatAudio();
+      pilihMenu(btn);
+      bunyiHover();
+    });
     btn.addEventListener("click", function(e){
       pilihMenu(btn);
       bunyiPilih();
