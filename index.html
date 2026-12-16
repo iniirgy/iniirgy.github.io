@@ -2065,34 +2065,119 @@ html[lang="en"] .menu li:nth-child(6){--skala:.95;
     margin-left:max(0px,calc(50vw - 4.4em))}
   .hero-gambar{width:min(24rem,34vw,58dvh)}
 }
-/* Geser ke kiri (permintaan CEO, dua tahap): fragmen hitam di
-   atas KARYA, menu 02 KARYA, dan coretan putih di atas KONTAK —
-   ketiganya mundur total ±5,5vw/5,5% dari posisi permanen di
-   atas (tahap pertama ±2, lalu "lagi kurang ke kiri" tambah
-   ±3,5 lagi), elemen lain tidak berubah. */
-.pecahan.p3{left:46.5%}
-.coretan-dua{left:40%}
-.menu li:nth-child(2){margin-left:max(0px,calc(50.5vw - 2.9em))}
+/* Geser ke kiri (permintaan CEO, tiga tahap): fragmen hitam di
+   atas KARYA, menu kolom kanan 02/04/06, dan coretan putih di
+   atas KONTAK — tahap ketiga ("masi kurang kiri lagi sampai ga
+   kena, bahasa indonesia juga") menggeser semuanya ±4,5-6vw
+   lagi dari tahap kedua hingga ada jarak jelas dari strip
+   diagonal, berlaku ID maupun EN di desktop/tablet/HP.
+   Menu kiri 01/03/05, judul, karakter, strip tidak berubah. */
+.pecahan.p3{left:41.5%}
+.coretan-dua{left:35%}
+.menu li:nth-child(2){margin-left:max(0px,calc(45.5vw - 2.9em))}
 html[lang="en"] .menu li:nth-child(2){
-  margin-left:max(0px,calc(50.5vw - 3em))}
+  margin-left:max(0px,calc(45.5vw - 3em))}
+.menu li:nth-child(4){
+  margin-left:max(0px,calc(52vw - 2.3em))}
+.menu li:nth-child(6){
+  margin-left:max(0px,calc(48.5vw - 3.6em))}
+html[lang="en"] .menu li:nth-child(6){
+  margin-left:max(0px,calc(48.5vw - 4.4em))}
 @media (max-width:900px){
-  .pecahan.p3{left:42.5%}
-  .coretan-dua{left:32.5%}
-  .menu li:nth-child(2){margin-left:max(0px,calc(44.5vw - 2.9em))}
+  .pecahan.p3{left:37.5%}
+  .coretan-dua{left:28%}
+  .menu li:nth-child(2){margin-left:max(0px,calc(39.5vw - 2.9em))}
   html[lang="en"] .menu li:nth-child(2){
-    margin-left:max(0px,calc(44.5vw - 3em))}
+    margin-left:max(0px,calc(39.5vw - 3em))}
+  .menu li:nth-child(4){
+    margin-left:max(0px,calc(47.5vw - 2.3em))}
+  .menu li:nth-child(6){
+    margin-left:max(0px,calc(46.5vw - 3.6em))}
+  html[lang="en"] .menu li:nth-child(6){
+    margin-left:max(0px,calc(46.5vw - 4.4em))}
 }
 @media (max-width:600px){
-  .coretan-dua{left:28.5%}
-  .menu li:nth-child(2){margin-left:max(0px,calc(54.5vw - 2.9em))}
+  .coretan-dua{left:24%}
+  .menu li:nth-child(2){margin-left:max(0px,calc(49vw - 2.9em))}
   html[lang="en"] .menu li:nth-child(2){
-    margin-left:max(0px,calc(54.5vw - 3em))}
+    margin-left:max(0px,calc(49vw - 3em))}
+  .menu li:nth-child(4){
+    margin-left:max(0px,calc(50vw - 2.3em))}
+  html[lang="en"] .menu li:nth-child(4){
+    margin-left:max(0px,calc(44vw - 2.3em))}
+  .menu li:nth-child(6){
+    margin-left:max(0px,calc(39vw - 3.6em))}
+  html[lang="en"] .menu li:nth-child(6){margin-left:.5vw}
 }
 @media (max-height:560px){
-  .menu li:nth-child(2){margin-left:max(0px,calc(46.5vw - 2.9em))}
+  .menu li:nth-child(2){margin-left:max(0px,calc(41.5vw - 2.9em))}
   html[lang="en"] .menu li:nth-child(2){
-    margin-left:max(0px,calc(46.5vw - 3em))}
+    margin-left:max(0px,calc(41.5vw - 3em))}
+  .menu li:nth-child(4){
+    margin-left:max(0px,calc(48.5vw - 2.3em))}
+  .menu li:nth-child(6){
+    margin-left:max(0px,calc(44.5vw - 3.6em))}
+  html[lang="en"] .menu li:nth-child(6){
+    margin-left:max(0px,calc(44.5vw - 4.4em))}
 }
+/* Fragmen & coretan tambahan (permintaan CEO: "dikasih banyak
+   saja") — tersebar di ruang kosong kiri, sekitar judul, dan
+   dekat kota, gaya komik sama; tidak menutupi menu/judul/
+   karakter dan tidak menyentuh strip diagonal. Mode hemat
+   menyembunyikan sebagian besar tambahan ini, hemat-plus
+   menyembunyikan semuanya (aturan .pecahan/.coretan di atas). */
+.pecahan.p7{left:1.5%;top:14%;width:46px;height:22px;
+  background:var(--hitam);--pdur:6.4s;--pdly:-1.4s}
+.pecahan.p8{left:31%;top:7%;width:40px;height:20px;
+  background:var(--putih);--pdur:5.8s;--pdly:-3.2s}
+.pecahan.p9{left:34%;top:40%;width:54px;height:26px;
+  background:var(--hitam);--pdur:7.2s;--pdly:-.6s}
+.pecahan.p10{left:9%;top:57%;width:42px;height:20px;
+  background:var(--hitam);--pdur:6s;--pdly:-2.2s}
+.pecahan.p11{left:25%;top:85%;width:48px;height:22px;
+  background:var(--putih);--pdur:6.6s;--pdly:-4s}
+.pecahan.p12{left:52%;top:44%;width:38px;height:18px;
+  background:var(--hijau-terang);--pdur:5.4s;--pdly:-1s}
+.pecahan.p13{left:2%;top:71%;width:36px;height:18px;
+  background:var(--putih);--pdur:6.2s;--pdly:-2.8s}
+.pecahan.p14{left:29%;top:26%;width:34px;height:16px;
+  background:var(--hitam);--pdur:5.6s;--pdly:-3.6s}
+.coretan-empat{left:2%;top:31%;width:min(150px,12vw)}
+.coretan-empat svg{animation:coretanAlir 3.7s ease-in-out -1.8s infinite alternate}
+.coretan-empat path{stroke-width:6;
+  animation:coretanGambar 6.6s cubic-bezier(.45,.05,.35,1) .8s infinite backwards}
+.coretan-empat .bayang{stroke-width:2.2}
+.coretan-lima{left:30%;top:47%;width:min(170px,13vw)}
+.coretan-lima svg{animation:coretanAlir 4.4s ease-in-out -2.6s infinite alternate-reverse}
+.coretan-lima path{stroke-width:6;
+  animation:coretanGambar 7.6s cubic-bezier(.45,.05,.35,1) 2.4s infinite backwards}
+.coretan-lima .bayang{stroke-width:2.2}
+.coretan-enam{left:3%;top:82%;width:min(180px,14vw)}
+.coretan-enam svg{animation:coretanAlir 3.9s ease-in-out -.4s infinite alternate}
+.coretan-enam path{stroke-width:6;
+  animation:coretanGambar 6.9s cubic-bezier(.45,.05,.35,1) 4s infinite backwards}
+.coretan-enam .bayang{stroke-width:2.2}
+@media (max-width:900px){
+  .pecahan.p9{left:30%}
+  .pecahan.p12{display:none}
+  .coretan-lima{left:26%;width:20vw}
+  .coretan-empat{width:18vw}
+  .coretan-enam{width:22vw}
+}
+@media (max-width:600px){
+  .pecahan.p7,.pecahan.p8,.pecahan.p10,.pecahan.p11,
+  .pecahan.p13{width:30px;height:15px}
+  .pecahan.p9,.pecahan.p14{display:none}
+  .pecahan.p11{left:18%}
+  .coretan-empat{left:1%;top:30%;width:26vw}
+  .coretan-lima{display:none}
+  .coretan-enam{left:2%;width:30vw}
+}
+html.hemat .pecahan.p9,html.hemat .pecahan.p10,
+html.hemat .pecahan.p11,html.hemat .pecahan.p12,
+html.hemat .pecahan.p13,html.hemat .pecahan.p14,
+html.hemat .coretan-empat,html.hemat .coretan-lima,
+html.hemat .coretan-enam{display:none}
 </style>
 </head>
 <body>
@@ -2115,7 +2200,7 @@ html[lang="en"] .menu li:nth-child(2){
     <div class="lapis lapis-bintang" id="lapisBintang"></div>
     <div class="lapis lapis-partikel" id="lapisPartikel"></div>
     <div class="lapis lapis-garis" id="lapisGaris"></div>
-    <i class="pecahan p1" aria-hidden="true"></i><i class="pecahan p2" aria-hidden="true"></i><i class="pecahan p3" aria-hidden="true"></i><i class="pecahan p4" aria-hidden="true"></i><i class="pecahan p5" aria-hidden="true"></i><i class="pecahan p6" aria-hidden="true"></i>
+    <i class="pecahan p1" aria-hidden="true"></i><i class="pecahan p2" aria-hidden="true"></i><i class="pecahan p3" aria-hidden="true"></i><i class="pecahan p4" aria-hidden="true"></i><i class="pecahan p5" aria-hidden="true"></i><i class="pecahan p6" aria-hidden="true"></i><i class="pecahan p7" aria-hidden="true"></i><i class="pecahan p8" aria-hidden="true"></i><i class="pecahan p9" aria-hidden="true"></i><i class="pecahan p10" aria-hidden="true"></i><i class="pecahan p11" aria-hidden="true"></i><i class="pecahan p12" aria-hidden="true"></i><i class="pecahan p13" aria-hidden="true"></i><i class="pecahan p14" aria-hidden="true"></i>
   </div>
   <div class="coretan coretan-utama" aria-hidden="true">
     <svg viewBox="0 0 360 130" focusable="false">
@@ -2142,6 +2227,30 @@ html[lang="en"] .menu li:nth-child(2){
       <g filter="url(#coretanKasar)">
         <path class="bayang" pathLength="100" transform="translate(2,3)" d="M8 64 L50 24 L82 54 L120 14 L148 48 L172 30"/>
         <path pathLength="100" d="M8 64 L50 24 L82 54 L120 14 L148 48 L172 30"/>
+      </g>
+    </svg>
+  </div>
+  <div class="coretan coretan-empat" aria-hidden="true">
+    <svg viewBox="0 0 180 70" focusable="false">
+      <g filter="url(#coretanKasar)">
+        <path class="bayang" pathLength="100" transform="translate(2,3)" d="M8 50 L44 18 L76 44 L112 14 L142 40 L172 22"/>
+        <path pathLength="100" d="M8 50 L44 18 L76 44 L112 14 L142 40 L172 22"/>
+      </g>
+    </svg>
+  </div>
+  <div class="coretan coretan-lima" aria-hidden="true">
+    <svg viewBox="0 0 200 80" focusable="false">
+      <g filter="url(#coretanKasar)">
+        <path class="bayang" pathLength="100" transform="translate(2,3)" d="M8 58 C44 24 84 16 112 30 C136 42 130 66 108 66 C88 66 84 44 104 36 C128 27 162 34 192 48"/>
+        <path pathLength="100" d="M8 58 C44 24 84 16 112 30 C136 42 130 66 108 66 C88 66 84 44 104 36 C128 27 162 34 192 48"/>
+      </g>
+    </svg>
+  </div>
+  <div class="coretan coretan-enam" aria-hidden="true">
+    <svg viewBox="0 0 200 64" focusable="false">
+      <g filter="url(#coretanKasar)">
+        <path class="bayang" pathLength="100" transform="translate(2,3)" d="M8 40 C38 14 66 12 92 30 C118 48 146 50 192 26"/>
+        <path pathLength="100" d="M8 40 C38 14 66 12 92 30 C118 48 146 50 192 26"/>
       </g>
     </svg>
   </div>
