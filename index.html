@@ -2107,19 +2107,13 @@ html.hemat-plus .menu button:active .bg-menu i,html.hemat-plus .menu button.terp
     o.connect(g); g.connect(gainUtama);
     o.start(t); o.stop(t + dur + 0.05);
   }
-  /* Bunyi hover menu pilihan CEO nomor 3: blip dua nada.
-     Nada segitiga 880Hz selama 0,09 detik, lalu nada segitiga
-     1320Hz selama 0,12 detik yang mulai 0,07 detik setelah
-     nada pertama; envelope sin halus naik-turun, volume kecil.
-     Sama untuk hover desktop, fokus keyboard, dan tekan menu
-     di HP; di-throttle 140ms supaya menyapu banyak menu tidak
-     jadi beruntun. Hanya bunyi setelah interaksi pertama
-     pengguna (audioCtx lahir dari pointerdown/keydown; hover
-     sebelum itu diam sesuai aturan autoplay browser). */
-  function bunyiHover(){
-    var kini = Date.now();
-    if(!audioCtx || kini - hoverTerakhir < 140) return;
-    hoverTerakhir = kini;
+  /* Bunyi blip dua nada pilihan CEO nomor 3: untuk masuk ke
+     layar tujuan. Nada segitiga 880Hz selama 0,09 detik, lalu
+     nada segitiga 1320Hz selama 0,12 detik yang mulai 0,07
+     detik setelah nada pertama; envelope sin halus naik-turun,
+     volume kecil. */
+  function bunyiBlip(){
+    if(!audioCtx) return;
     var mainkan = function(){
       var t = audioCtx.currentTime;
       [[880, 0, 0.09], [1320, 0.07, 0.12]].forEach(function(n){
@@ -2138,8 +2132,50 @@ html.hemat-plus .menu button:active .bg-menu i,html.hemat-plus .menu button.terp
     if(audioCtx.state === "running") mainkan();
     else if(audioCtx.resume) audioCtx.resume().then(mainkan).catch(function(){});
   }
-  function bunyiPilih(){ nada(523, 784, 0.12, "triangle", 0.5); nada(1046, 1318, 0.1, "sine", 0.22, 0.05); }
-  function bunyiKembali(){ nada(784, 523, 0.13, "triangle", 0.45); }
+  /* Bunyi hover menu pilihan CEO nomor 12: denting pendek.
+     Satu nada segitiga 1568Hz selama ±0,16 detik, envelope
+     sin halus naik-turun, volume kecil — berbeda jelas dari
+     blip masuk dan whoosh keluar. */
+  function bunyiDenting(){
+    if(!audioCtx) return;
+    var mainkan = function(){
+      var t = audioCtx.currentTime, dur = 0.16;
+      var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = "triangle";
+      o.frequency.setValueAtTime(1568, t);
+      var kurva = new Float32Array(33);
+      for(var i = 0; i < kurva.length; i++){
+        kurva[i] = 0.4 * Math.sin(Math.PI * i / (kurva.length - 1));
+      }
+      g.gain.setValueCurveAtTime(kurva, t, dur);
+      o.connect(g); g.connect(gainUtama);
+      o.start(t); o.stop(t + dur + 0.02);
+    };
+    if(audioCtx.state === "running") mainkan();
+    else if(audioCtx.resume) audioCtx.resume().then(mainkan).catch(function(){});
+  }
+  /* Hover: denting yang sama untuk hover desktop, fokus
+     keyboard, dan sentuh menu di HP sebelum memilih;
+     di-throttle 140ms supaya menyapu banyak menu tidak jadi
+     beruntun. Hanya bunyi setelah interaksi pertama pengguna
+     (audioCtx lahir dari pointerdown/keydown; hover sebelum
+     itu diam sesuai aturan autoplay browser). */
+  function bunyiHover(){
+    var kini = Date.now();
+    if(!audioCtx || kini - hoverTerakhir < 140) return;
+    hoverTerakhir = kini;
+    bunyiDenting();
+  }
+  /* Masuk: blip dua nada saat layar tujuan muncul di tengah
+     transisi lingkaran (dijadwalkan tampilLayar di titik
+     tukar), terpisah dari denting hover oleh sapuan lingkaran
+     jadi tidak bertabrakan. hoverTerakhir diperbarui supaya
+     hover yang terpicu layar baru tidak langsung menimpanya. */
+  function bunyiMasuk(){
+    if(!buatAudio()) return;
+    hoverTerakhir = Date.now();
+    bunyiBlip();
+  }
   function bunyiKlik(){ nada(660, 880, 0.08, "triangle", 0.32); }
   /* Bunyi transisi lingkaran pilihan CEO nomor 4: whoosh kecil.
      Noise putih 0,25 detik dilewatkan lowpass sederhana
@@ -2147,7 +2183,12 @@ html.hemat-plus .menu button:active .bg-menu i,html.hemat-plus .menu button.terp
      naik-turun. Bunyi mulai di awal sapuan lingkaran, lalu
      selesai jauh sebelum animasi ±1,15 detik berakhir, jadi
      terasa menyatu tanpa mendominasi. Buffer dibuat sekali
-     dan dinormalisasi supaya volume konsisten tiap transisi. */
+     dan dinormalisasi supaya volume konsisten tiap transisi.
+     Whoosh ini bunyi keluar/kembali pilihan CEO: tampilLayar
+     memainkannya hanya di awal transisi ke menu hero (tombol
+     Kembali, Escape, tombol back browser), mengganti bunyi
+     kembali lama berupa nada turun. Transisi masuk memakai
+     blip dua nada, jadi satu bunyi per transisi, tidak dobel. */
   var bufferWhoosh = null;
   function bunyiWhoosh(){
     if(!buatAudio()) return;
@@ -2394,9 +2435,21 @@ html.hemat-plus .menu button:active .bg-menu i,html.hemat-plus .menu button.terp
     }
     /* reduced-motion TIDAK lagi melewatkan transisi: jalankanLingkaran
        memakai versi lembut yang tetap terlihat atas permintaan CEO */
-    bunyiWhoosh();
     popSumber(opsi.sumber);
     var waktu = jalankanLingkaran(opsi.titik, id === "menu", labelUntuk(id));
+    /* Pembagian SFX final pilihan CEO: masuk ke layar tujuan =
+       blip dua nada nomor 3 saat layar tujuan muncul (titik
+       tukar, lingkaran mulai membuka); keluar/kembali ke menu
+       hero = whoosh kecil nomor 4 di awal transisi. Satu bunyi
+       per transisi, dan blip masuk terpisah dari denting hover
+       oleh sapuan lingkaran, jadi urutannya hover denting →
+       blip masuk → whoosh keluar, tanpa dobel bertabrakan.
+       Timer blip ikut timerTransisi + cek token, sehingga
+       batal bila transisi diganti di tengah jalan. */
+    if(id === "menu") bunyiWhoosh();
+    else timerTransisi.push(setTimeout(function(){
+      if(token === tokenTransisi) bunyiMasuk();
+    }, waktu.tukar));
     timerTransisi.push(setTimeout(function(){
       if(token === tokenTransisi) terapkanLayar(id, opsi.fokus);
     }, waktu.tukar));
@@ -2412,7 +2465,7 @@ html.hemat-plus .menu button:active .bg-menu i,html.hemat-plus .menu button.terp
 
   tombolMenu.forEach(function(btn){
     btn.addEventListener("mouseenter", function(){ pilihMenu(btn); bunyiHover(); });
-    /* fokus keyboard (Tab) ikut berbunyi blip yang sama;
+    /* fokus keyboard (Tab) ikut berbunyi denting yang sama;
        :focus-visible membedakannya dari fokus akibat klik
        mouse/sentuh supaya bunyinya tidak dobel */
     btn.addEventListener("focus", function(){
@@ -2420,7 +2473,7 @@ html.hemat-plus .menu button:active .bg-menu i,html.hemat-plus .menu button.terp
       try{ if(btn.matches(":focus-visible")) bunyiHover(); }catch(e){}
     });
     /* HP: disentuh/ditekan langsung terpilih (ribbon background
-       bergerak saat :active) + bunyi blip yang sama, sebelum
+       bergerak saat :active) + bunyi denting yang sama, sebelum
        klik menjalankan transisi lingkaran */
     btn.addEventListener("pointerdown", function(e){
       if(e.pointerType === "mouse") return;
@@ -2430,14 +2483,14 @@ html.hemat-plus .menu button:active .bg-menu i,html.hemat-plus .menu button.terp
     });
     btn.addEventListener("click", function(e){
       pilihMenu(btn);
-      bunyiPilih();
+      /* bunyi masuk = blip dua nada dari tampilLayar saat layar tujuan muncul */
       tampilLayar(btn.getAttribute("data-target"), {titik: titikDari(e, btn), sumber: btn});
     });
   });
   document.querySelectorAll("[data-kembali]").forEach(function(btn){
     btn.addEventListener("mouseenter", bunyiHover);
     btn.addEventListener("click", function(e){
-      bunyiKembali();
+      /* bunyi keluar = whoosh kecil dari tampilLayar di awal transisi */
       tampilLayar("menu", {titik: titikDari(e, btn), sumber: btn});
     });
   });
@@ -2447,7 +2500,6 @@ html.hemat-plus .menu button:active .bg-menu i,html.hemat-plus .menu button.terp
       if(id === "sistem") id = "visi-misi";
       if(layarSemua[id]){
         e.preventDefault();
-        bunyiPilih();
         tampilLayar(id, {titik: titikDari(e, a), sumber: a});
       }
     });
@@ -2464,7 +2516,6 @@ html.hemat-plus .menu button:active .bg-menu i,html.hemat-plus .menu button.terp
   });
   document.addEventListener("keydown", function(e){
     if(e.key === "Escape" && layarAktif !== "menu"){
-      bunyiKembali();
       tampilLayar("menu");
     }
   });
