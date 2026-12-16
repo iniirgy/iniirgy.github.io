@@ -1664,6 +1664,74 @@ html[lang="en"] .menu button.menu-panjang{font-size:min(5.2rem,7.2vw,8.6dvh)}
   html[lang="en"] .menu button.menu-panjang{font-size:min(2.4rem,4.5vw,8.6dvh)}
   .kota{height:36px}
 }
+/* ============================================================
+   JUDUL + MENU + KARAKTER SATU GRUP RAPAT (arahan CEO)
+   "loh kok karakter sama irgy kreatornya misah ga kayak tadi":
+   geseran judul-ke-kiri / menu-ke-kanan sebelumnya DIBATALKAN
+   karena membuat komposisi terasa terpisah-pisah. Sekarang
+   di desktop kolom menu dan karakter dirapatkan ke tengah
+   sebagai satu grup kompak: judul IRGY F.S tetap di tengah
+   atas persis di atas grup itu (row-gap nol, rapat ke menu),
+   blok menu menempel ke sisi kanan kolomnya (dekat karakter,
+   celah aman kecil saja untuk hover/parallax), karakter
+   menempel ke sisi kiri kolomnya (tidak lagi terlempar ke
+   pojok kanan), dan label "IRGY F.S ★ KREATOR" menempel
+   menimpa badan karakter, bukan melayang lepas di sebelahnya.
+   Strip diagonal digeser mendekati tepi karakter supaya
+   lewat di belakang grup, bukan membelah menu dan karakter.
+   Ukuran font, offset acak item, double tap, SFX, dan
+   tombol ID|EN tidak berubah. Di tablet/HP komposisinya
+   sudah rapat, jadi cukup geserannya dibatalkan dan posisi
+   semula dipulihkan (VISI & MISI tetap bercelah aman dari
+   karakter, label kreator tetap menempel di karakter).
+   ============================================================ */
+.hero-isi{grid-template-columns:minmax(0,32rem) minmax(0,30rem);
+  justify-content:center;column-gap:clamp(.5rem,1.2vw,1.25rem);
+  row-gap:0;max-width:1400px;padding-top:.55rem;
+  padding-right:calc(clamp(1.25rem,3vw,3rem) + env(safe-area-inset-right,0px));
+  padding-left:calc(clamp(1.25rem,3vw,3rem) + env(safe-area-inset-left,0px))}
+.nama-irgy{position:relative;left:auto;z-index:3;margin-bottom:-.2rem}
+.hero-isi>div{justify-self:end;transform:none}
+.hero-gambar{justify-self:start;width:min(100%,30rem)}
+.tokoh-bungkus{justify-content:flex-start}
+.hero-gambar img{margin-left:0}
+.hero-gambar figcaption{left:-.75rem;bottom:11%}
+.ticker{right:37%}
+@media (max-width:900px){
+  .hero-isi{grid-template-columns:1.18fr .82fr;justify-content:stretch;
+    column-gap:.4rem;padding-top:3.6rem;
+    padding-right:calc(1rem + env(safe-area-inset-right,0px));
+    padding-left:calc(clamp(1.6rem,5vw,3.5rem) + env(safe-area-inset-left,0px))}
+  .nama-irgy{left:auto;margin-bottom:0}
+  .hero-isi>div{justify-self:stretch;transform:none}
+  .hero-gambar{justify-self:end;width:min(100%,580px)}
+  .tokoh-bungkus{justify-content:flex-end}
+  .hero-gambar img{margin-left:auto}
+  .hero-gambar figcaption{left:0;bottom:12%}
+  .ticker{right:34%}
+}
+@media (max-width:600px){
+  .hero-isi{grid-template-columns:1.28fr .72fr;gap:.15rem;
+    padding-top:4.2rem;
+    padding-right:calc(.55rem + env(safe-area-inset-right,0px));
+    padding-left:calc(.85rem + env(safe-area-inset-left,0px))}
+  .hero-gambar{justify-self:end;width:40vw;margin-right:-1.2vw}
+  .hero-gambar figcaption{left:auto;right:.3rem;bottom:2.5%}
+  .ticker{right:24%}
+  /* VISION & MISSION (EN) lebih panjang: fontnya diturunkan
+     tipis supaya seluruh hurufnya tetap terbaca dan tidak
+     masuk ke strip/karakter di HP. */
+  html[lang="en"] .menu button.menu-panjang{font-size:min(2.6rem,6.4vw,7.2dvh)}
+}
+/* landscape HP pendek: posisi rapat semula, semua muat satu layar */
+@media (max-width:900px) and (max-height:560px){
+  .hero-isi{grid-template-columns:1.25fr .75fr;gap:.5rem;
+    padding-top:.6rem;
+    padding-left:calc(clamp(3rem,10vw,7rem) + env(safe-area-inset-left,0px))}
+  .hero-gambar{justify-self:end;width:100%;margin-right:0}
+  .hero-gambar figcaption{left:-6%;bottom:8%}
+  .ticker{right:36%}
+}
 </style>
 </head>
 <body>
