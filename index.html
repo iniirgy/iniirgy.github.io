@@ -1170,6 +1170,213 @@ html.hemat-plus .kartu-lainnya .pita-lainnya{animation:none}
 /* kartu HIDDEN: sampul hijau, bintang hitam berputar berlawanan arah */
 .kartu-hidden .bintang-lainnya{background:rgba(0,0,0,.30);
   animation-direction:reverse}
+
+/* ============================================================
+   TENTANG DIPERKAYA (arahan CEO: "terlalu polos")
+   Cerita asli tetap utuh; ditambah strip diagonal, kartu
+   statistik miring, garis waktu perjalanan, panel kutipan
+   besar, bintang + halftone dekor. Elemen yang sudah
+   dihapus CEO tidak dikembalikan, tanpa data pribadi baru.
+   Gerak hanya transform/opacity; mode hemat tetap ringan.
+   ============================================================ */
+.layar-isi{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){.layar-isi{scroll-behavior:auto}}
+#tentang{position:relative}
+#tentang>*{position:relative;z-index:1}
+/* bintang besar dekor di ruang kosong kanan cerita: berputar
+   sangat lambat (sekeluarga bintang latar), halftone diam */
+#tentang::before{content:"";position:absolute;z-index:0;pointer-events:none;
+  right:-70px;top:120px;width:min(360px,42vw);aspect-ratio:1;
+  background:rgba(14,107,69,.13);
+  clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+  animation:bintangTentangPutar 52s linear infinite}
+@keyframes bintangTentangPutar{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+#tentang::after{content:"";position:absolute;z-index:0;pointer-events:none;
+  right:0;top:0;width:min(380px,60vw);height:240px;
+  background-image:radial-gradient(rgba(14,107,69,.4) 1.7px,transparent 1.8px);
+  background-size:11px 11px;
+  -webkit-mask-image:linear-gradient(225deg,#000,transparent 72%);
+  mask-image:linear-gradient(225deg,#000,transparent 72%)}
+html.hemat #tentang::before{animation-duration:78s}
+html.hemat-plus #tentang::before{animation:none}
+@media (max-width:700px){
+  #tentang::before{right:-90px;top:150px;width:230px}
+  #tentang::after{height:170px}
+}
+
+/* strip diagonal pemisah cerita -> statistik */
+.strip-tentang{margin:2.7rem -1rem 3rem;padding:.6rem 1rem;text-align:center;
+  background:var(--hitam);color:var(--putih);border:var(--border);
+  box-shadow:6px 6px 0 var(--hijau);transform:rotate(-1.3deg);
+  font-family:var(--font-poster);text-transform:uppercase;
+  font-size:clamp(1rem,2.6vw,1.45rem);letter-spacing:.08em;line-height:1.25}
+
+/* kartu statistik miring beranimasi masuk (reveal stagger) */
+.grid-stat-tentang{list-style:none;margin:0;padding:0;display:grid;
+  grid-template-columns:repeat(4,1fr);gap:1.6rem}
+.stat-tentang{--miring:-1.4deg;position:relative;border:var(--border);
+  padding:1.5rem 1.3rem 1.35rem;min-height:168px;
+  display:flex;flex-direction:column;justify-content:flex-end;gap:.35rem;
+  transform:rotate(var(--miring));
+  transition:transform 200ms cubic-bezier(.2,.9,.3,1.15),box-shadow 200ms var(--ease-out)}
+.stat-tentang:nth-child(even){--miring:1.1deg}
+.stat-tentang::after{content:"★";position:absolute;top:.55rem;right:.8rem;
+  font-size:1.5rem;line-height:1;opacity:.9}
+.stat-tentang .angka{font-family:var(--font-poster);text-transform:uppercase;
+  font-size:clamp(1.9rem,4.2vw,3.1rem);line-height:.98;overflow-wrap:break-word}
+.stat-tentang .label-stat{font-weight:800;text-transform:uppercase;
+  letter-spacing:.05em;font-size:1rem;line-height:1.35}
+.stat-tentang.hijau{background:var(--hijau);color:var(--putih);box-shadow:9px 9px 0 var(--hitam)}
+.stat-tentang.hitam{background:var(--hitam);color:var(--putih);box-shadow:9px 9px 0 var(--hijau)}
+.stat-tentang.hitam::after{color:var(--hijau-terang)}
+.stat-tentang.putih{background:var(--putih);color:var(--hitam);box-shadow:9px 9px 0 var(--hijau)}
+.stat-tentang.putih::after{color:var(--hijau)}
+.stat-tentang.terang{background:var(--hijau-terang);color:var(--hitam);box-shadow:9px 9px 0 var(--hitam)}
+.stat-tentang:hover{transform:translate(-3px,-7px) rotate(0deg) scale(1.02)}
+.stat-tentang.hijau:hover,.stat-tentang.terang:hover{box-shadow:13px 15px 0 var(--hitam)}
+.stat-tentang.hitam:hover,.stat-tentang.putih:hover{box-shadow:13px 15px 0 var(--hijau)}
+@media (max-width:980px){.grid-stat-tentang{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){
+  .grid-stat-tentang{gap:1.15rem}
+  .stat-tentang{min-height:142px;padding:1.15rem 1rem 1.05rem}
+  .stat-tentang .angka{font-size:clamp(1.55rem,7.4vw,2.1rem)}
+  .stat-tentang .label-stat{font-size:.88rem}
+}
+
+/* garis waktu perjalanan: mendatar di desktop, tegak di HP */
+.judul-perjalanan{font-size:clamp(2.1rem,5vw,3.4rem);margin:3.4rem 0 1.9rem;
+  transform:rotate(-1.5deg);width:fit-content}
+.judul-perjalanan .hijau{color:var(--hijau);text-shadow:.05em .05em 0 var(--hitam)}
+.garis-perjalanan{list-style:none;margin:0;padding:0;position:relative;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem}
+.garis-perjalanan::before{content:"";position:absolute;left:5%;right:5%;top:24px;
+  height:7px;border:2px solid var(--hitam);
+  background:repeating-linear-gradient(-45deg,var(--hijau) 0 14px,var(--putih) 14px 28px)}
+.item-perjalanan{--miring:-.8deg;position:relative;z-index:1}
+.item-perjalanan:nth-child(even){--miring:.8deg}
+.no-perjalanan{display:grid;place-items:center;width:54px;height:54px;
+  border:var(--border);border-radius:50%;background:var(--putih);color:var(--hitam);
+  font-family:var(--font-poster);font-size:1.55rem;line-height:1;
+  transform:rotate(-6deg);box-shadow:4px 4px 0 var(--hitam);margin-bottom:1.15rem}
+.item-perjalanan:nth-child(even) .no-perjalanan{background:var(--hijau);color:var(--putih);
+  transform:rotate(6deg);box-shadow:4px 4px 0 var(--hitam)}
+.kartu-perjalanan{border:var(--border);background:var(--putih);
+  box-shadow:var(--shadow-sm);padding:1.25rem 1.2rem 1.3rem;height:calc(100% - 70px);
+  transform:rotate(var(--miring));
+  transition:transform 200ms cubic-bezier(.2,.9,.3,1.15),box-shadow 200ms var(--ease-out)}
+.item-perjalanan:hover .kartu-perjalanan{transform:translate(-2px,-6px) rotate(0deg);
+  box-shadow:9px 11px 0 var(--hijau)}
+.kartu-perjalanan h4{margin:0 0 .45rem;font-size:1.32rem;line-height:1.25}
+.kartu-perjalanan p{margin:0;line-height:1.6;font-size:1.08rem}
+@media (max-width:860px){
+  .garis-perjalanan{grid-template-columns:1fr;gap:1.35rem}
+  .garis-perjalanan::before{left:24px;right:auto;top:2%;bottom:2%;width:7px;height:auto;
+    background:repeating-linear-gradient(45deg,var(--hijau) 0 14px,var(--putih) 14px 28px)}
+  .item-perjalanan{padding-left:78px}
+  .no-perjalanan{position:absolute;left:0;top:6px;margin:0}
+  .kartu-perjalanan{height:auto}
+}
+
+/* panel kutipan besar */
+.panel-kutipan{--miring:-.7deg;position:relative;overflow:hidden;
+  margin:3.4rem 0 0;padding:clamp(1.9rem,4.5vw,3.1rem);
+  background:var(--hitam);color:var(--putih);border:var(--border);
+  box-shadow:12px 12px 0 var(--hijau);transform:rotate(var(--miring));
+  transition:transform 220ms cubic-bezier(.2,.9,.3,1.12),box-shadow 220ms var(--ease-out)}
+.panel-kutipan::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-conic-gradient(from -90deg at 96% -12%,rgba(61,220,116,.16) 0 6deg,transparent 6deg 12deg)}
+.panel-kutipan::after{content:"★";position:absolute;right:-.12em;bottom:-.38em;
+  font-size:clamp(8rem,22vw,13rem);line-height:1;pointer-events:none;
+  color:transparent;-webkit-text-stroke:2.5px rgba(61,220,116,.55)}
+.panel-kutipan:hover{transform:translate(-3px,-5px) rotate(0deg);
+  box-shadow:16px 17px 0 var(--hijau)}
+.panel-kutipan .pita{position:relative;z-index:1}
+.panel-kutipan blockquote{position:relative;z-index:1;margin:1.25rem 0 0;
+  max-width:23ch;font-size:clamp(1.75rem,4.6vw,3.15rem);font-weight:800;
+  line-height:1.28;text-shadow:.04em .04em 0 rgba(14,107,69,.85)}
+.panel-kutipan figcaption{position:relative;z-index:1;margin-top:1.15rem;
+  font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--hijau-terang)}
+
+/* reveal khusus elemen Tentang: masuk sambil menjaga kemiringan akhir */
+@keyframes munculTentang{
+  from{opacity:0;transform:translateY(32px) rotate(calc(var(--miring,0deg) + 2.2deg))}
+  to{opacity:1;transform:translateY(0) rotate(var(--miring,0deg))}}
+.strip-tentang{--miring:-1.3deg}
+.judul-perjalanan{--miring:-1.5deg}
+.stat-tentang[data-reveal].tampil,.item-perjalanan[data-reveal].tampil,
+.panel-kutipan[data-reveal].tampil,.strip-tentang[data-reveal].tampil,
+.judul-perjalanan[data-reveal].tampil{animation-name:munculTentang}
+
+/* mode hemat: transisi lebih pendek, hover sentuh tidak menempel */
+html.hemat .stat-tentang,html.hemat .kartu-perjalanan,
+html.hemat .panel-kutipan{transition:transform 160ms var(--ease-out)}
+@media (hover:none){
+  html.hemat .stat-tentang:hover{transform:rotate(var(--miring))}
+  html.hemat .item-perjalanan:hover .kartu-perjalanan{transform:rotate(var(--miring))}
+  html.hemat .panel-kutipan:hover{transform:rotate(var(--miring))}
+}
+
+/* ============================================================
+   BACKGROUND KOMIK LAYAR TENTANG (arahan CEO: "tambahin BG")
+   Sunburst hijau muda + halftone + strip diagonal samar,
+   semuanya DIAM (aturan CEO: latar diam, hanya kota &
+   bintang bergerak) — yang bergerak hanya bintang kecil
+   berkelip pelan. Lapisan menempel di layar (bukan ikut
+   scroll), konten menggulir di atasnya; teks hitam di atas
+   hijau sangat muda tetap kontras. Mode hemat: lapisan
+   disederhanakan, bintang lebih sedikit & lebih lambat.
+   ============================================================ */
+#layar-tentang{
+  background:
+    repeating-conic-gradient(from -90deg at 80% 8%,rgba(14,107,69,.11) 0deg 6deg,transparent 6deg 12deg),
+    linear-gradient(165deg,#F4FCF6 0%,#E2F4E8 55%,#D3EDDC 100%)}
+/* halftone menyebar halus, memudar ke tengah agar teks bersih */
+#layar-tentang::before{content:"";position:absolute;inset:0;z-index:0;
+  pointer-events:none;
+  background-image:radial-gradient(rgba(14,107,69,.20) 1.6px,transparent 1.7px);
+  background-size:12px 12px;
+  -webkit-mask-image:linear-gradient(215deg,#000 0%,transparent 42%),linear-gradient(35deg,#000 0%,transparent 34%);
+  -webkit-mask-composite:source-over;
+  mask-image:linear-gradient(215deg,#000 0%,transparent 42%),linear-gradient(35deg,#000 0%,transparent 34%)}
+/* strip diagonal samar melintasi layar */
+#layar-tentang::after{content:"";position:absolute;inset:0;z-index:0;
+  pointer-events:none;
+  background:linear-gradient(112deg,transparent 58%,rgba(61,220,116,.16) 58%,rgba(61,220,116,.16) 71%,transparent 71%),
+             linear-gradient(112deg,transparent 78%,rgba(14,107,69,.10) 78%,rgba(14,107,69,.10) 83%,transparent 83%)}
+#layar-tentang .layar-isi{position:relative;z-index:1}
+/* bintang kecil berkelip pelan: satu-satunya gerak di BG ini */
+.bintang-tentang{position:absolute;z-index:0;pointer-events:none;
+  background:var(--hijau);opacity:.5;
+  clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+  animation:bintangTentangKelip 3.8s ease-in-out infinite alternate}
+@keyframes bintangTentangKelip{
+  from{opacity:.22;transform:scale(.7) rotate(0deg)}
+  to{opacity:.75;transform:scale(1.15) rotate(28deg)}}
+.bintang-tentang.bt1{width:30px;height:30px;right:7%;top:15%}
+.bintang-tentang.bt2{width:18px;height:18px;right:22%;top:34%;animation-delay:-1.2s;background:var(--hijau-terang)}
+.bintang-tentang.bt3{width:22px;height:22px;left:4%;top:46%;animation-delay:-2.1s}
+.bintang-tentang.bt4{width:15px;height:15px;right:12%;top:63%;animation-delay:-.6s;background:var(--hijau-terang)}
+.bintang-tentang.bt5{width:26px;height:26px;left:8%;top:82%;animation-delay:-2.8s}
+.bintang-tentang.bt6{width:14px;height:14px;right:30%;top:88%;animation-delay:-1.7s}
+/* halftone sudut lama diringankan agar tidak dobel dengan BG baru */
+#tentang::after{opacity:.55}
+/* hemat: sunburst & strip tetap (statis, murah), halftone lebih
+   jarang, bintang tinggal tiga dan berkelip lebih lambat */
+html.hemat #layar-tentang::before{background-size:18px 18px;opacity:.7}
+html.hemat .bintang-tentang{animation-duration:6s}
+html.hemat .bintang-tentang.bt2,html.hemat .bintang-tentang.bt4,
+html.hemat .bintang-tentang.bt6{display:none}
+html.hemat-plus #layar-tentang{
+  background:linear-gradient(165deg,#F4FCF6 0%,#E2F4E8 55%,#D3EDDC 100%)}
+html.hemat-plus #layar-tentang::before,
+html.hemat-plus #layar-tentang::after{display:none}
+html.hemat-plus .bintang-tentang{animation-duration:8s}
+html.hemat-plus .bintang-tentang.bt3,html.hemat-plus .bintang-tentang.bt5{display:none}
+/* reduced-motion: bintang tetap berkelip sangat pelan &
+   lembut, sejalan pengecualian bintang latar hero */
+@media (prefers-reduced-motion:reduce){
+  .bintang-tentang{animation:bintangTentangKelip 6.5s ease-in-out infinite alternate!important}
+}
 </style>
 </head>
 <body>
@@ -1262,8 +1469,14 @@ html.hemat-plus .kartu-lainnya .pita-lainnya{animation:none}
   </div>
 </header>
 
-<div class="layar" id="layar-tentang" data-layar="tentang" hidden style="background:var(--putih)">
+<div class="layar" id="layar-tentang" data-layar="tentang" hidden>
   <div class="bar-kembali"><button type="button" class="btn btn-putih tombol-kembali" data-kembali><span>&larr; Kembali</span></button><span class="label-layar">01 · Tentang</span></div>
+  <span class="bintang-tentang bt1" aria-hidden="true"></span>
+  <span class="bintang-tentang bt2" aria-hidden="true"></span>
+  <span class="bintang-tentang bt3" aria-hidden="true"></span>
+  <span class="bintang-tentang bt4" aria-hidden="true"></span>
+  <span class="bintang-tentang bt5" aria-hidden="true"></span>
+  <span class="bintang-tentang bt6" aria-hidden="true"></span>
   <div class="layar-isi">
   <!-- ============ TENTANG ============ -->
 <section class="bagian" id="tentang">
@@ -1278,6 +1491,65 @@ html.hemat-plus .kartu-lainnya .pita-lainnya{animation:none}
       <p>Bagian tersulitnya adalah ketika harga item mengalami penurunan — stok sudah terlanjur dibeli, pasar bergerak turun. Dari situ saya belajar membaca pasar, mengatur modal, dan tidak panik. Sekarang, dengan laptop dan skill yang terus diasah, saya merintis langkah berikutnya di dunia game dan konten.</p>
     </div>
   </div>
+
+  <p class="strip-tentang" aria-hidden="true">★ BALIKPAPAN ★ AKUNTANSI ★ ROBLOX ★ FREE FIRE ★ KONTEN ★</p>
+
+  <ul class="grid-stat-tentang" aria-label="Statistik Irgy F.S">
+    <li class="stat-tentang hijau">
+      <span class="angka">14 Tahun</span>
+      <span class="label-stat">mulai menghasilkan uang</span>
+    </li>
+    <li class="stat-tentang hitam">
+      <span class="angka">29,7K</span>
+      <span class="label-stat">follower TikTok</span>
+    </li>
+    <li class="stat-tentang putih">
+      <span class="angka">2 Game</span>
+      <span class="label-stat">Roblox &amp; Free Fire</span>
+    </li>
+    <li class="stat-tentang terang">
+      <span class="angka">Laptop + HP</span>
+      <span class="label-stat">dari hasil sendiri</span>
+    </li>
+  </ul>
+
+  <h3 class="poster judul-perjalanan">Perjalanan <span class="hijau">★</span></h3>
+  <ol class="garis-perjalanan" aria-label="Garis waktu perjalanan Irgy F.S">
+    <li class="item-perjalanan">
+      <span class="no-perjalanan" aria-hidden="true">1</span>
+      <div class="kartu-perjalanan">
+        <h4>Kelas 9 SMP</h4>
+        <p>Mulai bisnis jasa &amp; item game.</p>
+      </div>
+    </li>
+    <li class="item-perjalanan">
+      <span class="no-perjalanan" aria-hidden="true">2</span>
+      <div class="kartu-perjalanan">
+        <h4>Modal Diputar</h4>
+        <p>Harga item turun jadi pelajaran membaca pasar.</p>
+      </div>
+    </li>
+    <li class="item-perjalanan">
+      <span class="no-perjalanan" aria-hidden="true">3</span>
+      <div class="kartu-perjalanan">
+        <h4>Laptop &amp; HP Terbeli</h4>
+        <p>Dari keringat sendiri.</p>
+      </div>
+    </li>
+    <li class="item-perjalanan">
+      <span class="no-perjalanan" aria-hidden="true">4</span>
+      <div class="kartu-perjalanan">
+        <h4>Langkah Berikutnya</h4>
+        <p>Merintis di dunia game &amp; konten.</p>
+      </div>
+    </li>
+  </ol>
+
+  <figure class="panel-kutipan">
+    <span class="pita">Prinsipku ★</span>
+    <blockquote>“Hasilnya tidak saya habiskan — saya putar lagi menjadi modal.”</blockquote>
+    <figcaption>— Irgy F.S</figcaption>
+  </figure>
 </section>
   </div>
 </div>
@@ -1738,7 +2010,12 @@ html.hemat-plus .kartu-lainnya .pita-lainnya{animation:none}
       if(aktif){
         el.scrollTop = 0;
         var isiLayar = el.querySelector(".layar-isi");
-        if(isiLayar) isiLayar.scrollTop = 0;
+        if(isiLayar){
+          /* reset seketika: scroll-behavior smooth hanya untuk
+             gulir manual di dalam layar, bukan saat layar dibuka */
+          try{ isiLayar.scrollTo({top: 0, behavior: "instant"}); }
+          catch(e){ isiLayar.scrollTop = 0; }
+        }
         el.classList.remove("masuk"); void el.offsetWidth;
         if(!kurangiGerak) el.classList.add("masuk");
       }
@@ -2235,7 +2512,9 @@ html.hemat-plus .kartu-lainnya .pita-lainnya{animation:none}
     var targetReveal = document.querySelectorAll(
       ".judul-bagian,.subjudul-misi,.kartu,.kartu-channel,.skill," +
       ".kartu-visi,.item-misi,.filter-bar," +
-      ".tentang-grid > div > p,.kontak h2,.kontak p,.kontak .tombol-baris");
+      ".tentang-grid > div > p,.strip-tentang,.stat-tentang," +
+      ".judul-perjalanan,.item-perjalanan,.panel-kutipan," +
+      ".kontak h2,.kontak p,.kontak .tombol-baris");
     var menunggu = [];
     function tampilkan(el, urutan){
       el.style.setProperty("--d", Math.min((urutan || 0) * 45, 270) + "ms");
@@ -2332,6 +2611,26 @@ html.hemat-plus .kartu-lainnya .pita-lainnya{animation:none}
   "IRGY F.S — Lahir dan besar di Balikpapan, siswa SMK jurusan Akuntansi yang merintis bisnis game sejak SMP.": "IRGY F.S — Born and raised in Balikpapan, a vocational high school student majoring in Accounting who has been building a gaming business since junior high.",
   "Sejak umur 14 tahun di bangku kelas 9, saya sudah menghasilkan uang sendiri dari bisnis jual beli jasa dan item game di Roblox dan Free Fire. Item saya beli dari platform dan komunitas, lalu saya jual kembali di platform, komunitas, dan marketplace. Hasilnya tidak saya habiskan: saya putar lagi menjadi modal, hingga terbeli laptop dan HP dari keringat sendiri.": "At 14, back in 9th grade, I was already earning my own money buying and selling gaming services and items in Roblox and Free Fire. I bought items from platforms and communities, then sold them back on platforms, in communities, and on marketplaces. I didn't blow the earnings: I rolled them back into capital, until I had bought a laptop and a phone through my own hard work.",
   "Bagian tersulitnya adalah ketika harga item mengalami penurunan — stok sudah terlanjur dibeli, pasar bergerak turun. Dari situ saya belajar membaca pasar, mengatur modal, dan tidak panik. Sekarang, dengan laptop dan skill yang terus diasah, saya merintis langkah berikutnya di dunia game dan konten.": "The hardest part was when item prices dropped — the stock was already bought, and the market kept moving down. That taught me to read the market, manage my capital, and stay calm. Now, with a laptop and skills I keep sharpening, I'm building my next step in gaming and content.",
+  "★ BALIKPAPAN ★ AKUNTANSI ★ ROBLOX ★ FREE FIRE ★ KONTEN ★": "★ BALIKPAPAN ★ ACCOUNTING ★ ROBLOX ★ FREE FIRE ★ CONTENT ★",
+  "Statistik Irgy F.S": "Irgy F.S stats",
+  "14 Tahun": "14 Years Old",
+  "mulai menghasilkan uang": "started earning money",
+  "29,7K": "29.7K",
+  "follower TikTok": "TikTok followers",
+  "2 Game": "2 Games",
+  "dari hasil sendiri": "bought with my own earnings",
+  "Perjalanan": "The Journey",
+  "Garis waktu perjalanan Irgy F.S": "Irgy F.S journey timeline",
+  "Kelas 9 SMP": "9th Grade",
+  "Mulai bisnis jasa & item game.": "Started a game services & items business.",
+  "Modal Diputar": "Capital Rolled Over",
+  "Harga item turun jadi pelajaran membaca pasar.": "Falling item prices became a lesson in reading the market.",
+  "Laptop & HP Terbeli": "Laptop & Phone Bought",
+  "Dari keringat sendiri.": "Through my own hard work.",
+  "Langkah Berikutnya": "The Next Step",
+  "Merintis di dunia game & konten.": "Building my way in gaming & content.",
+  "Prinsipku ★": "My Principle ★",
+  "“Hasilnya tidak saya habiskan — saya putar lagi menjadi modal.”": "“I didn't blow the earnings — I rolled them back into capital.”",
   "Karya": "Selected",
   "Pilihan": "Works",
   "Video yang sudah tayang bisa langsung ditonton — plus karya lainnya yang memang tidak saya publish. Saring berdasarkan channel-nya.": "Videos that are already live are ready to watch — plus other work that I intentionally don't publish. Filter them by channel.",
