@@ -2090,7 +2090,13 @@ html.hemat-plus .menu button:active .bg-menu i,html.hemat-plus .menu button.terp
     if(!AC) return false;
     audioCtx = new AC();
     gainUtama = audioCtx.createGain();
-    gainUtama.gain.value = 0.16;
+    /* Master gain SFX: 0,32 (dua kali lipat dari 0,16 atas
+       permintaan CEO supaya hover/masuk/keluar terdengar jelas
+       lebih besar). Puncak tiap bunyi sebelum master: denting
+       0,4, blip ±0,42, whoosh 0,9×0,55≈0,5 — sesudah master
+       puncak tertinggi ±0,16, jauh di bawah batas clipping 1,0,
+       jadi karakter bunyi utuh tanpa distorsi. */
+    gainUtama.gain.value = 0.32;
     gainUtama.connect(audioCtx.destination);
     return true;
   }
