@@ -43,39 +43,6 @@
   window.__modePerforma = {mode: mode, skor: skor, paksa: paksa};
 })();
 </script>
-<script>
-/* MODE EDIT hero: pengaturan geser/besar-kecil CEO tersimpan di
-   localStorage perangkat ini, terpisah tampilan HP (<=600px) dan
-   desktop. Dibaca sedini mungkin supaya komposisi langsung tampil
-   sesuai pengaturan tanpa melompat setelah halaman dimuat.
-   Komposisi yang disetujui CEO ("bagus gini terapin": menu zigzag
-   acak mengisi kiri, nama IRGY F.S besar tengah atas, strip
-   diagonal, karakter kanan berlabel IRGY F.S ★ KREATOR) adalah
-   nilai bawaan CSS untuk semua pengunjung; kunci dinaikkan ke v2
-   supaya pengaturan lama (v1) di perangkat CEO tidak menimpanya. */
-(function(){
-  try{
-    localStorage.removeItem("irgy-edit-hero-v1");
-    var data = JSON.parse(localStorage.getItem("irgy-edit-hero-v2") || "{}");
-    var mode = window.innerWidth <= 600 ? "hp" : "desktop";
-    var set = data[mode] || {};
-    var akar = document.documentElement;
-    ["judul","menu","karakter","strip"].forEach(function(el){
-      var v = set[el] || {};
-      function angka(n, bawaan, min, maks){
-        n = parseFloat(n);
-        if(!isFinite(n)) return bawaan;
-        return Math.min(maks, Math.max(min, n));
-      }
-      akar.style.setProperty("--edit-" + el + "-x", angka(v.x, 0, -200, 200) + "px");
-      akar.style.setProperty("--edit-" + el + "-y", angka(v.y, 0, -160, 160) + "px");
-      akar.style.setProperty("--edit-" + el + "-skala", angka(v.skala, 100, 40, 180) / 100);
-      if(el === "strip")
-        akar.style.setProperty("--edit-strip-rot", angka(v.rot, 0, -35, 35) + "deg");
-    });
-  }catch(e){}
-})();
-</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -1826,187 +1793,25 @@ html[lang="en"] .menu button.menu-panjang{font-size:min(5.2rem,7.2vw,8.6dvh)}
   .ticker{right:38%}
 }
 /* ============================================================
-   MODE EDIT HERO (arahan CEO: "kasi tombol edit geser besar
-   kecil biar saya yang editin" + strip diagonal ikut diedit)
-   Tombol EDIT kecil di pojok kiri atas membuka panel di bawah
-   (semi transparan, bisa digulir, slider besar untuk HP) berisi
-   tab JUDUL / MENU / KARAKTER / STRIP, masing-masing slider
-   Geser Kiri-Kanan, Geser Atas-Bawah, Besar-Kecil, dan strip
-   ditambah Kemiringan. Perubahan langsung terlihat lewat
-   variabel --edit-* yang digabung ke transform/parallax yang
-   sudah ada; tersimpan di localStorage perangkat ini, terpisah
-   tampilan HP (<=600px) dan desktop. Selama mode edit menu
-   tidak bisa ditap (double tap mati) supaya tidak sengaja
-   masuk layar. Reset mengembalikan tampilan aktif ke awal.
+   TRANSFORM HERO TETAP
+   Komposisi permanen hasil editan CEO (blok KOMPOSISI
+   PERMANEN di bawah) berlaku untuk semua pengunjung;
+   transform di sini hanya parallax cursor judul/karakter
+   dan kemiringan strip diagonal 14 derajat.
    ============================================================ */
-:root{
-  --edit-judul-x:0px;--edit-judul-y:0px;--edit-judul-skala:1;
-  --edit-menu-x:0px;--edit-menu-y:0px;--edit-menu-skala:1;
-  --edit-karakter-x:0px;--edit-karakter-y:0px;--edit-karakter-skala:1;
-  --edit-strip-x:0px;--edit-strip-y:0px;--edit-strip-skala:1;--edit-strip-rot:0deg;
-}
 .nama-irgy,html.hemat .nama-irgy{
-  transform:translate3d(calc(var(--mx)*-9px + var(--edit-judul-x)),
-    calc(var(--my)*-6px + var(--edit-judul-y)),0)
-    rotate(-3deg) scale(var(--edit-judul-skala))}
-.menu{transform:translate3d(var(--edit-menu-x),var(--edit-menu-y),0)
-  scale(var(--edit-menu-skala));transform-origin:left center}
+  transform:translate3d(calc(var(--mx)*-9px),calc(var(--my)*-6px),0)
+    rotate(-3deg)}
 .hero-gambar{
-  transform:translate3d(calc(var(--mx)*16px + var(--edit-karakter-x)),
-    calc(var(--my)*11px + var(--edit-karakter-y)),0)
-    rotate(calc(var(--mx)*2.4deg))
-    scale(calc(var(--tokoh-skala)*var(--edit-karakter-skala)))}
+  transform:translate3d(calc(var(--mx)*16px),calc(var(--my)*11px),0)
+    rotate(calc(var(--mx)*2.4deg)) scale(var(--tokoh-skala))}
 @media (max-width:600px){
   .hero-gambar{
-    transform:translate3d(calc(var(--mx)*6px + var(--edit-karakter-x)),
-      calc(var(--my)*5px + var(--edit-karakter-y)),0)
-      rotate(calc(var(--mx)*1.2deg))
-      scale(calc(var(--tokoh-skala)*var(--edit-karakter-skala)))}
+    transform:translate3d(calc(var(--mx)*6px),calc(var(--my)*5px),0)
+      rotate(calc(var(--mx)*1.2deg)) scale(var(--tokoh-skala))}
 }
-html.hemat .hero-gambar{
-  transform:translate3d(var(--edit-karakter-x),var(--edit-karakter-y),0)
-    scale(calc(var(--tokoh-skala)*var(--edit-karakter-skala)))}
-.ticker{
-  transform:translate3d(var(--edit-strip-x),var(--edit-strip-y),0)
-    rotate(calc(14deg + var(--edit-strip-rot)))
-    scale(var(--edit-strip-skala))!important;
-  transform-origin:center}
-/* selama mengedit: menu tidak menerima tap/klik sama sekali,
-   elemen yang bisa diedit diberi garis putus-putus penanda */
-body.mode-edit #menuUtama{pointer-events:none}
-body.mode-edit .nama-irgy,body.mode-edit .menu,
-body.mode-edit .hero-gambar,body.mode-edit .ticker{
-  outline:2px dashed rgba(255,255,255,.55);outline-offset:6px}
-
-.tombol-edit{position:fixed;z-index:85;
-  top:calc(.8rem + env(safe-area-inset-top,0px));
-  left:calc(.8rem + env(safe-area-inset-left,0px));
-  min-height:44px;padding:.5rem .95rem;transform:skewX(var(--skew));
-  background:var(--hitam);color:var(--putih);border:3px solid var(--putih);
-  box-shadow:5px 5px 0 rgba(0,0,0,.55);
-  font-family:var(--font-poster);font-size:1.02rem;letter-spacing:.14em;
-  transition:background 120ms var(--ease-out),color 120ms var(--ease-out),transform 90ms var(--ease-out)}
-.tombol-edit>span{display:inline-block;transform:skewX(8deg)}
-.tombol-edit:hover{color:var(--hijau-terang)}
-.tombol-edit:active{transform:skewX(var(--skew)) scale(.94)}
-body.mode-edit .tombol-edit{background:var(--hijau-terang);color:var(--hitam)}
-.tombol-edit[hidden],.panel-edit[hidden]{display:none!important}
-@media (max-width:900px){
-  .tombol-edit{top:calc(.6rem + env(safe-area-inset-top,0px));
-    left:calc(.6rem + env(safe-area-inset-left,0px))}
-}
-
-.panel-edit{position:fixed;z-index:86;right:1rem;
-  bottom:calc(1rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-  width:min(392px,calc(100vw - 2rem));max-height:min(80dvh,640px);
-  overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
-  background:rgba(6,26,17,.93);color:var(--putih);
-  border:3px solid var(--putih);box-shadow:9px 9px 0 var(--hijau);
-  padding:1rem 1.1rem 1.1rem;transform:rotate(-.5deg);
-  animation:panelEditMasuk 260ms var(--ease-back) both}
-@keyframes panelEditMasuk{
-  from{opacity:0;transform:translateY(26px) rotate(-1.6deg)}
-  to{opacity:1;transform:translateY(0) rotate(-.5deg)}}
-html.hemat .panel-edit{animation-duration:180ms}
-.panel-edit-kepala{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
-.panel-edit-kepala h2{margin:0;font-family:var(--font-poster);
-  font-size:1.5rem;letter-spacing:.05em;text-transform:uppercase;line-height:1}
-.panel-edit-mode{background:var(--hijau-terang);color:var(--hitam);
-  font-weight:800;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;
-  padding:.28rem .6rem;transform:skewX(var(--skew))}
-.panel-edit-petunjuk{margin:.55rem 0 .9rem;font-size:.95rem;line-height:1.45;
-  color:rgba(255,255,255,.85)}
-.panel-edit-tab{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem;
-  margin-bottom:.95rem}
-.panel-edit-tab button{min-height:48px;padding:.45rem .2rem;
-  background:transparent;color:var(--putih);border:2px solid rgba(255,255,255,.65);
-  font-weight:800;font-size:.86rem;letter-spacing:.06em;text-transform:uppercase;
-  transform:skewX(var(--skew));
-  transition:background 120ms var(--ease-out),color 120ms var(--ease-out)}
-.panel-edit-tab button>span{display:inline-block;transform:skewX(8deg)}
-.panel-edit-tab button[aria-selected="true"]{
-  background:var(--hijau-terang);color:var(--hitam);border-color:var(--hitam);
-  box-shadow:4px 4px 0 rgba(0,0,0,.6)}
-.panel-edit-grup h3{margin:0 0 .35rem;font-family:var(--font-poster);
-  font-size:1.18rem;letter-spacing:.06em;text-transform:uppercase;
-  color:var(--hijau-terang)}
-.panel-edit-grup[hidden]{display:none}
-.panel-edit-baris{margin:.15rem 0 .55rem}
-.panel-edit-baris label{display:flex;justify-content:space-between;
-  align-items:baseline;gap:1rem;font-weight:800;font-size:.98rem;
-  letter-spacing:.02em}
-.panel-edit-baris output{font-weight:800;color:var(--hijau-terang);
-  font-variant-numeric:tabular-nums;white-space:nowrap}
-.panel-edit-baris input[type="range"]{display:block;width:100%;height:44px;
-  margin:0;background:transparent;accent-color:var(--hijau-terang);
-  cursor:pointer;touch-action:pan-y}
-.panel-edit-baris input[type="range"]::-webkit-slider-runnable-track{
-  height:10px;background:var(--hitam);border:2px solid rgba(255,255,255,.75)}
-.panel-edit-baris input[type="range"]::-webkit-slider-thumb{
-  -webkit-appearance:none;appearance:none;width:30px;height:30px;margin-top:-12px;
-  border-radius:50%;background:var(--hijau-terang);border:3px solid var(--hitam);
-  box-shadow:3px 3px 0 rgba(0,0,0,.65)}
-.panel-edit-baris input[type="range"]::-moz-range-track{
-  height:8px;background:var(--hitam);border:2px solid rgba(255,255,255,.75)}
-.panel-edit-baris input[type="range"]::-moz-range-thumb{
-  width:24px;height:24px;border-radius:50%;background:var(--hijau-terang);
-  border:3px solid var(--hitam);box-shadow:3px 3px 0 rgba(0,0,0,.65)}
-.panel-edit-aksi{display:flex;gap:.7rem;margin-top:1rem}
-.panel-edit-aksi button{flex:1;min-height:52px;padding:.6rem .5rem;
-  transform:skewX(var(--skew));border:3px solid var(--hitam);
-  font-weight:800;font-size:1.02rem;letter-spacing:.08em;text-transform:uppercase;
-  box-shadow:5px 5px 0 rgba(0,0,0,.6);
-  transition:transform 90ms var(--ease-out),box-shadow 90ms var(--ease-out)}
-.panel-edit-aksi button>span{display:inline-block;transform:skewX(8deg)}
-.panel-edit-aksi button:active{transform:skewX(var(--skew)) translate(3px,3px);
-  box-shadow:2px 2px 0 rgba(0,0,0,.6)}
-.tombol-edit-reset{background:var(--putih);color:var(--hitam)}
-.tombol-edit-selesai{background:var(--hijau-terang);color:var(--hitam)}
-/* HP: panel lembar bawah, hero tetap terlihat di atasnya */
-@media (max-width:600px){
-  .panel-edit{left:.55rem;right:.55rem;width:auto;
-    bottom:calc(.55rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-    max-height:52dvh;padding:.9rem .95rem 1rem;transform:none}
-  @keyframes panelEditMasuk{
-    from{opacity:0;transform:translateY(26px)}
-    to{opacity:1;transform:translateY(0)}}
-  .panel-edit-tab button{font-size:.8rem;min-height:50px}
-}
-/* panel ringkas + tombol Intip: CEO bisa menyusutkan panel jadi
-   bar kepala saja untuk melihat hero utuh, lalu membukanya lagi */
-.panel-edit{background:rgba(6,26,17,.90)}
-.tombol-edit-ringkas{margin-left:auto;min-height:44px;padding:.4rem .8rem;
-  background:transparent;color:var(--putih);border:2px solid rgba(255,255,255,.75);
-  font-weight:800;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;
-  transform:skewX(var(--skew))}
-.tombol-edit-ringkas>span{display:inline-block;transform:skewX(8deg)}
-.panel-edit.ringkas .panel-edit-petunjuk,.panel-edit.ringkas .panel-edit-tab,
-.panel-edit.ringkas .panel-edit-grup,.panel-edit.ringkas .panel-edit-aksi{display:none}
-.panel-edit-baris{margin:.1rem 0 .4rem}
-.panel-edit-baris input[type="range"]{height:40px}
-@media (max-width:600px){
-  .panel-edit{max-height:50dvh;padding:.75rem .85rem .85rem}
-  .panel-edit-petunjuk{font-size:.88rem;margin:.35rem 0 .6rem}
-  .panel-edit-tab{margin-bottom:.6rem}
-  .panel-edit-tab button{min-height:46px}
-  .panel-edit-grup h3{font-size:1.05rem;margin-bottom:.1rem}
-  .panel-edit-baris{margin:.05rem 0 .3rem}
-  .panel-edit-baris input[type="range"]{height:38px}
-  .panel-edit-aksi{margin-top:.6rem}
-  .panel-edit-aksi button{min-height:48px}
-}
-/* kepala panel HP: judul + label tampilan + Intip muat satu baris */
-@media (max-width:600px){
-  .panel-edit-kepala{gap:.5rem;flex-wrap:nowrap}
-  .panel-edit-kepala h2{font-size:1.22rem}
-  .panel-edit-mode{font-size:.7rem;padding:.24rem .45rem;white-space:nowrap}
-  .tombol-edit-ringkas{padding:.4rem .6rem;font-size:.8rem}
-}
-/* kepala panel semua ukuran: satu baris, tidak membungkus */
-.panel-edit-kepala{flex-wrap:nowrap;gap:.55rem}
-.panel-edit-kepala h2{font-size:1.32rem;white-space:nowrap}
-.panel-edit-mode{font-size:.72rem;padding:.24rem .5rem;white-space:nowrap}
-.tombol-edit-ringkas{padding:.4rem .65rem}
+html.hemat .hero-gambar{transform:scale(var(--tokoh-skala))}
+.ticker{transform:rotate(14deg)!important;transform-origin:center}
 
 /* ============================================================
    MENU ACAK MENGISI SISI KIRI (arahan CEO)
@@ -2022,12 +1827,11 @@ html.hemat .panel-edit{animation-duration:180ms}
    setinggi barisnya (space-between + margin atas tak rata)
    sehingga kolom kiri terisi dari atas sampai bawah.
    Judul IRGY F.S tetap tengah atas, karakter + label
-   kreator + strip + tombol EDIT/ID|EN tidak berpindah:
+   kreator + strip + tombol ID|EN tidak berpindah:
    kolom karakter dan spacer kanan menahan posisi karakter
    seperti sebelumnya, yang melebar hanya kolom menu ke kiri.
    Urutan 01-06 tetap, target sentuh >=44px, double tap +
-   SFX tidak berubah, slider MENU di mode EDIT tetap
-   menggeser/menskala seluruh kelompok acak ini.
+   SFX tidak berubah.
    ============================================================ */
 .hero-isi{grid-template-columns:minmax(0,1fr) min(25rem,43dvh)
     clamp(0px,calc(22vw - 12dvh),19rem);
@@ -2172,16 +1976,13 @@ html[lang="en"] .menu li:nth-child(6){--skala:1;
    Screenshot desktop CEO adalah hasil ia membetulkan sendiri
    lewat mode EDIT, BUKAN posisi bawaan lama — jadi posisi/
    ukuran hasil editannya yang dijadikan bawaan permanen
-   untuk semua pengunjung (tanpa bergantung localStorage;
-   kunci mode EDIT dinaikkan ke v2 supaya edit lama di
-   perangkat CEO tidak menimpa komposisi ini). Patokan
+   untuk semua pengunjung. Patokan
    relatif screenshot: judul besar tengah atas x38-66%,
    01 TENTANG x6-28%, 02 KARYA x43-55%, 03 CHANNEL x3-23%,
    04 SKILL x47-56%, 05 VISI & MISI x9-30%, 06 KONTAK
    x34-48%, strip diagonal x58-66%, karakter besar kanan
    x70-92% dengan label kreator menimpa badannya x67-86%.
    HP/tablet disesuaikan proporsional agar terasa sama.
-   Mode EDIT tetap bisa menggeser dari titik awal ini.
    ============================================================ */
 .hero-isi{grid-template-columns:minmax(0,1fr) min(27.5rem,49dvh)
     clamp(0px,calc(3vw - 2dvh),2rem)}
@@ -2273,91 +2074,6 @@ html[lang="en"] .menu li:nth-child(6){--skala:.95;
   <button type="button" data-bahasa="en" aria-pressed="false" aria-label="English"><span>EN</span></button>
 </div>
 
-
-<!-- ============ MODE EDIT HERO ============ -->
-<button type="button" class="tombol-edit" id="tombolEdit" aria-expanded="false" aria-controls="panelEdit" aria-label="Edit posisi hero"><span>EDIT</span></button>
-<section class="panel-edit" id="panelEdit" aria-label="Mode Edit" hidden>
-  <div class="panel-edit-kepala">
-    <h2>Mode Edit</h2>
-    <span class="panel-edit-mode" id="panelEditMode"></span>
-    <button type="button" class="tombol-edit-ringkas" id="tombolEditRingkas" aria-expanded="true"><span></span></button>
-  </div>
-  <p class="panel-edit-petunjuk">Geser slidernya, perubahan langsung terlihat dan tersimpan di perangkat ini. Menu tidak bisa ditap selama mengedit.</p>
-  <div class="panel-edit-tab" role="tablist" aria-label="Mode Edit">
-    <button type="button" role="tab" id="tab-edit-judul" aria-selected="true" aria-controls="grup-edit-judul" data-edit-tab="judul"><span>JUDUL</span></button>
-    <button type="button" role="tab" id="tab-edit-menu" aria-selected="false" aria-controls="grup-edit-menu" data-edit-tab="menu"><span>MENU</span></button>
-    <button type="button" role="tab" id="tab-edit-karakter" aria-selected="false" aria-controls="grup-edit-karakter" data-edit-tab="karakter"><span>KARAKTER</span></button>
-    <button type="button" role="tab" id="tab-edit-strip" aria-selected="false" aria-controls="grup-edit-strip" data-edit-tab="strip"><span>STRIP</span></button>
-  </div>
-    <div class="panel-edit-grup" role="tabpanel" id="grup-edit-judul" aria-labelledby="tab-edit-judul" data-edit-grup="judul">
-      <h3>Judul</h3>
-      <div class="panel-edit-baris">
-        <label for="edit-judul-x">Geser Kiri–Kanan<output id="nilai-judul-x"></output></label>
-        <input type="range" id="edit-judul-x" min="-200" max="200" step="1" value="0" data-edit-elemen="judul" aria-label="Judul — Geser Kiri–Kanan" data-edit-sumbu="x" />
-      </div>
-      <div class="panel-edit-baris">
-        <label for="edit-judul-y">Geser Atas–Bawah<output id="nilai-judul-y"></output></label>
-        <input type="range" id="edit-judul-y" min="-160" max="160" step="1" value="0" data-edit-elemen="judul" aria-label="Judul — Geser Atas–Bawah" data-edit-sumbu="y" />
-      </div>
-      <div class="panel-edit-baris">
-        <label for="edit-judul-skala">Besar–Kecil<output id="nilai-judul-skala"></output></label>
-        <input type="range" id="edit-judul-skala" min="40" max="180" step="1" value="100" data-edit-elemen="judul" aria-label="Judul — Besar–Kecil" data-edit-sumbu="skala" />
-      </div>
-    </div>
-    <div class="panel-edit-grup" role="tabpanel" id="grup-edit-menu" aria-labelledby="tab-edit-menu" data-edit-grup="menu" hidden>
-      <h3>Menu</h3>
-      <div class="panel-edit-baris">
-        <label for="edit-menu-x">Geser Kiri–Kanan<output id="nilai-menu-x"></output></label>
-        <input type="range" id="edit-menu-x" min="-200" max="200" step="1" value="0" data-edit-elemen="menu" aria-label="Menu — Geser Kiri–Kanan" data-edit-sumbu="x" />
-      </div>
-      <div class="panel-edit-baris">
-        <label for="edit-menu-y">Geser Atas–Bawah<output id="nilai-menu-y"></output></label>
-        <input type="range" id="edit-menu-y" min="-160" max="160" step="1" value="0" data-edit-elemen="menu" aria-label="Menu — Geser Atas–Bawah" data-edit-sumbu="y" />
-      </div>
-      <div class="panel-edit-baris">
-        <label for="edit-menu-skala">Besar–Kecil<output id="nilai-menu-skala"></output></label>
-        <input type="range" id="edit-menu-skala" min="40" max="180" step="1" value="100" data-edit-elemen="menu" aria-label="Menu — Besar–Kecil" data-edit-sumbu="skala" />
-      </div>
-    </div>
-    <div class="panel-edit-grup" role="tabpanel" id="grup-edit-karakter" aria-labelledby="tab-edit-karakter" data-edit-grup="karakter" hidden>
-      <h3>Karakter</h3>
-      <div class="panel-edit-baris">
-        <label for="edit-karakter-x">Geser Kiri–Kanan<output id="nilai-karakter-x"></output></label>
-        <input type="range" id="edit-karakter-x" min="-200" max="200" step="1" value="0" data-edit-elemen="karakter" aria-label="Karakter — Geser Kiri–Kanan" data-edit-sumbu="x" />
-      </div>
-      <div class="panel-edit-baris">
-        <label for="edit-karakter-y">Geser Atas–Bawah<output id="nilai-karakter-y"></output></label>
-        <input type="range" id="edit-karakter-y" min="-160" max="160" step="1" value="0" data-edit-elemen="karakter" aria-label="Karakter — Geser Atas–Bawah" data-edit-sumbu="y" />
-      </div>
-      <div class="panel-edit-baris">
-        <label for="edit-karakter-skala">Besar–Kecil<output id="nilai-karakter-skala"></output></label>
-        <input type="range" id="edit-karakter-skala" min="40" max="180" step="1" value="100" data-edit-elemen="karakter" aria-label="Karakter — Besar–Kecil" data-edit-sumbu="skala" />
-      </div>
-    </div>
-    <div class="panel-edit-grup" role="tabpanel" id="grup-edit-strip" aria-labelledby="tab-edit-strip" data-edit-grup="strip" hidden>
-      <h3>Strip Diagonal</h3>
-      <div class="panel-edit-baris">
-        <label for="edit-strip-x">Geser Kiri–Kanan<output id="nilai-strip-x"></output></label>
-        <input type="range" id="edit-strip-x" min="-200" max="200" step="1" value="0" data-edit-elemen="strip" aria-label="Strip Diagonal — Geser Kiri–Kanan" data-edit-sumbu="x" />
-      </div>
-      <div class="panel-edit-baris">
-        <label for="edit-strip-y">Geser Atas–Bawah<output id="nilai-strip-y"></output></label>
-        <input type="range" id="edit-strip-y" min="-160" max="160" step="1" value="0" data-edit-elemen="strip" aria-label="Strip Diagonal — Geser Atas–Bawah" data-edit-sumbu="y" />
-      </div>
-      <div class="panel-edit-baris">
-        <label for="edit-strip-skala">Besar–Kecil<output id="nilai-strip-skala"></output></label>
-        <input type="range" id="edit-strip-skala" min="40" max="180" step="1" value="100" data-edit-elemen="strip" aria-label="Strip Diagonal — Besar–Kecil" data-edit-sumbu="skala" />
-      </div>
-      <div class="panel-edit-baris">
-        <label for="edit-strip-rot">Kemiringan<output id="nilai-strip-rot"></output></label>
-        <input type="range" id="edit-strip-rot" min="-35" max="35" step="1" value="0" data-edit-elemen="strip" aria-label="Strip Diagonal — Kemiringan" data-edit-sumbu="rot" />
-      </div>
-    </div>
-  <div class="panel-edit-aksi">
-    <button type="button" class="tombol-edit-reset" id="tombolEditReset"><span>Reset</span></button>
-    <button type="button" class="tombol-edit-selesai" id="tombolEditSelesai"><span>Selesai</span></button>
-  </div>
-</section>
 
 <!-- ============ HERO : MENU UTAMA ============ -->
 <header class="hero sunburst layar" id="layar-menu" data-layar="menu">
@@ -3774,33 +3490,6 @@ html[lang="en"] .menu li:nth-child(6){--skala:.95;
      Seluruh teks antarmuka diterjemahkan; nama IRGY F.S/Grin Clips/Si Bro Grin,
      judul video, dan strip berjalan sengaja tetap. Layar aktif & hash tidak berubah. */
   var KAMUS_EN = {
-  "Mode Edit": "Edit Mode",
-  "Edit posisi hero": "Edit hero layout",
-  "Geser slidernya, perubahan langsung terlihat dan tersimpan di perangkat ini. Menu tidak bisa ditap selama mengedit.": "Drag the sliders — changes show instantly and are saved on this device. The menu can't be tapped while editing.",
-  "JUDUL": "TITLE",
-  "KARAKTER": "CHARACTER",
-  "Judul": "Title",
-  "Karakter": "Character",
-  "Strip Diagonal": "Diagonal Strip",
-  "Geser Kiri–Kanan": "Move Left–Right",
-  "Geser Atas–Bawah": "Move Up–Down",
-  "Besar–Kecil": "Size",
-  "Kemiringan": "Tilt",
-  "Reset": "Reset",
-  "Selesai": "Done",
-  "Judul — Geser Kiri–Kanan": "Title — Move Left–Right",
-  "Judul — Geser Atas–Bawah": "Title — Move Up–Down",
-  "Judul — Besar–Kecil": "Title — Size",
-  "Menu — Geser Kiri–Kanan": "Menu — Move Left–Right",
-  "Menu — Geser Atas–Bawah": "Menu — Move Up–Down",
-  "Menu — Besar–Kecil": "Menu — Size",
-  "Karakter — Geser Kiri–Kanan": "Character — Move Left–Right",
-  "Karakter — Geser Atas–Bawah": "Character — Move Up–Down",
-  "Karakter — Besar–Kecil": "Character — Size",
-  "Strip Diagonal — Geser Kiri–Kanan": "Diagonal Strip — Move Left–Right",
-  "Strip Diagonal — Geser Atas–Bawah": "Diagonal Strip — Move Up–Down",
-  "Strip Diagonal — Besar–Kecil": "Diagonal Strip — Size",
-  "Strip Diagonal — Kemiringan": "Diagonal Strip — Tilt",
   "Kreator": "Creator",
   "Kenalan dulu sama Irgy F.S": "Get to know Irgy F.S",
   "Tap lagi untuk masuk": "Tap again to enter",
@@ -4007,220 +3696,6 @@ html[lang="en"] .menu li:nth-child(6){--skala:.95;
       setBahasa(b.getAttribute("data-bahasa"));
     });
   });
-})();
-</script>
-<script>
-/* ============================================================
-   MODE EDIT HERO — logika panel geser/besar-kecil CEO.
-   Pengaturan disimpan di localStorage perangkat ini, terpisah
-   tampilan HP (<=600px) dan desktop; berpindah ukuran layar
-   melewati batas itu otomatis memuat pengaturan tampilannya.
-   Selama panel terbuka menu utama dikunci (pointer-events mati
-   + klik ditangkap) supaya double tap tidak sengaja masuk.
-   ============================================================ */
-(function(){
-  "use strict";
-  /* v2: komposisi zigzag yang disetujui CEO jadi bawaan permanen;
-     pengaturan v1 lama sengaja tidak dibaca lagi. */
-  var KUNCI = "irgy-edit-hero-v2";
-  var ELEMEN = ["judul", "menu", "karakter", "strip"];
-  var BATAS = {x: [-200, 200], y: [-160, 160], skala: [40, 180], rot: [-35, 35]};
-
-  function bawaan(){
-    var hasil = {};
-    ELEMEN.forEach(function(el){
-      hasil[el] = {x: 0, y: 0, skala: 100};
-      if(el === "strip") hasil[el].rot = 0;
-    });
-    return hasil;
-  }
-  function jepit(nilai, sumbu){
-    nilai = parseFloat(nilai);
-    if(!isFinite(nilai)) nilai = sumbu === "skala" ? 100 : 0;
-    return Math.min(BATAS[sumbu][1], Math.max(BATAS[sumbu][0], nilai));
-  }
-  function rapikan(data){
-    var hasil = {hp: bawaan(), desktop: bawaan()};
-    ["hp", "desktop"].forEach(function(mode){
-      var sumber = (data && data[mode]) || {};
-      ELEMEN.forEach(function(el){
-        var v = sumber[el] || {};
-        hasil[mode][el].x = jepit(v.x, "x");
-        hasil[mode][el].y = jepit(v.y, "y");
-        hasil[mode][el].skala = jepit(v.skala, "skala");
-        if(el === "strip") hasil[mode][el].rot = jepit(v.rot, "rot");
-      });
-    });
-    return hasil;
-  }
-  function muat(){
-    try{ return rapikan(JSON.parse(localStorage.getItem(KUNCI) || "{}")); }
-    catch(e){ return rapikan(null); }
-  }
-  function simpan(){
-    try{ localStorage.setItem(KUNCI, JSON.stringify(pengaturan)); }catch(e){}
-  }
-
-  var pengaturan = muat();
-  var mqHp = window.matchMedia("(max-width: 600px)");
-  function modeKini(){ return mqHp.matches ? "hp" : "desktop"; }
-
-  var tombolEdit = document.getElementById("tombolEdit");
-  var panel = document.getElementById("panelEdit");
-  var labelMode = document.getElementById("panelEditMode");
-  var hero = document.getElementById("layar-menu");
-  var sliderSemua = Array.prototype.slice.call(
-    panel.querySelectorAll("input[type='range'][data-edit-elemen]"));
-  var tabSemua = Array.prototype.slice.call(
-    panel.querySelectorAll("[data-edit-tab]"));
-  var grupSemua = Array.prototype.slice.call(
-    panel.querySelectorAll("[data-edit-grup]"));
-
-  function formatNilai(sumbu, nilai){
-    if(sumbu === "skala") return Math.round(nilai) + "%";
-    var tanda = nilai > 0 ? "+" : "";
-    return tanda + Math.round(nilai) + (sumbu === "rot" ? "°" : "px");
-  }
-  function terapkan(){
-    var set = pengaturan[modeKini()];
-    var akar = document.documentElement;
-    ELEMEN.forEach(function(el){
-      akar.style.setProperty("--edit-" + el + "-x", set[el].x + "px");
-      akar.style.setProperty("--edit-" + el + "-y", set[el].y + "px");
-      akar.style.setProperty("--edit-" + el + "-skala", set[el].skala / 100);
-      if(el === "strip")
-        akar.style.setProperty("--edit-strip-rot", set.strip.rot + "deg");
-    });
-  }
-  var tombolRingkas = document.getElementById("tombolEditRingkas");
-  function segarkanLabelMode(){
-    var en = document.documentElement.lang === "en";
-    labelMode.textContent = modeKini() === "hp"
-      ? (en ? "Phone view" : "Tampilan HP")
-      : (en ? "Desktop view" : "Tampilan Desktop");
-    var ringkas = panel.classList.contains("ringkas");
-    tombolRingkas.querySelector("span").textContent = ringkas
-      ? (en ? "Panel" : "Panel")
-      : (en ? "Peek" : "Intip");
-    tombolRingkas.setAttribute("aria-expanded", ringkas ? "false" : "true");
-  }
-  tombolRingkas.addEventListener("click", function(){
-    panel.classList.toggle("ringkas");
-    segarkanLabelMode();
-  });
-  function segarkanSlider(){
-    var set = pengaturan[modeKini()];
-    sliderSemua.forEach(function(slider){
-      var el = slider.getAttribute("data-edit-elemen");
-      var sumbu = slider.getAttribute("data-edit-sumbu");
-      slider.value = set[el][sumbu];
-      var keluar = document.getElementById("nilai-" + el + "-" + sumbu);
-      if(keluar) keluar.textContent = formatNilai(sumbu, set[el][sumbu]);
-    });
-    segarkanLabelMode();
-  }
-
-  /* slider digeser: elemen langsung bergerak/membesar + tersimpan */
-  sliderSemua.forEach(function(slider){
-    slider.addEventListener("input", function(){
-      var el = slider.getAttribute("data-edit-elemen");
-      var sumbu = slider.getAttribute("data-edit-sumbu");
-      pengaturan[modeKini()][el][sumbu] = jepit(slider.value, sumbu);
-      terapkan();
-      var keluar = document.getElementById("nilai-" + el + "-" + sumbu);
-      if(keluar) keluar.textContent =
-        formatNilai(sumbu, pengaturan[modeKini()][el][sumbu]);
-      simpan();
-    });
-  });
-
-  /* tab elemen: hanya satu grup slider tampil, panel tetap ringkas */
-  function pilihTab(kunci, fokus){
-    tabSemua.forEach(function(tab){
-      var aktif = tab.getAttribute("data-edit-tab") === kunci;
-      tab.setAttribute("aria-selected", aktif ? "true" : "false");
-      if(aktif && fokus) tab.focus();
-    });
-    grupSemua.forEach(function(grup){
-      grup.hidden = grup.getAttribute("data-edit-grup") !== kunci;
-    });
-  }
-  tabSemua.forEach(function(tab){
-    tab.addEventListener("click", function(){
-      pilihTab(tab.getAttribute("data-edit-tab"), false);
-    });
-  });
-
-  var panelTerbuka = false;
-  function bukaPanel(){
-    panelTerbuka = true;
-    panel.classList.remove("ringkas");
-    panel.hidden = false;
-    document.body.classList.add("mode-edit");
-    tombolEdit.setAttribute("aria-expanded", "true");
-    segarkanSlider();
-    var tabAktif = panel.querySelector("[data-edit-tab][aria-selected='true']");
-    if(tabAktif) tabAktif.focus();
-  }
-  function tutupPanel(kembalikanFokus){
-    if(!panelTerbuka) return;
-    panelTerbuka = false;
-    panel.hidden = true;
-    document.body.classList.remove("mode-edit");
-    tombolEdit.setAttribute("aria-expanded", "false");
-    if(kembalikanFokus) tombolEdit.focus();
-  }
-  tombolEdit.addEventListener("click", function(){
-    if(panelTerbuka) tutupPanel(true); else bukaPanel();
-  });
-  document.getElementById("tombolEditSelesai").addEventListener("click", function(){
-    tutupPanel(true);
-  });
-  document.getElementById("tombolEditReset").addEventListener("click", function(){
-    pengaturan[modeKini()] = bawaan();
-    terapkan();
-    segarkanSlider();
-    simpan();
-  });
-  document.addEventListener("keydown", function(e){
-    if(e.key === "Escape" && panelTerbuka){
-      e.stopPropagation();
-      tutupPanel(true);
-    }
-  }, true);
-
-  /* kunci menu utama selama mengedit: tap/klik/Enter tidak masuk layar */
-  ["pointerdown", "click"].forEach(function(jenis){
-    document.addEventListener(jenis, function(e){
-      if(!panelTerbuka) return;
-      if(e.target.closest && e.target.closest("#menuUtama")){
-        e.preventDefault();
-        e.stopPropagation();
-      }
-    }, true);
-  });
-
-  /* tombol EDIT hanya di layar menu; pindah layar menutup panel */
-  function segarkanTombol(){
-    var diMenu = !hero.hidden;
-    tombolEdit.hidden = !diMenu;
-    if(!diMenu) tutupPanel(false);
-  }
-  if(window.MutationObserver){
-    new MutationObserver(segarkanTombol)
-      .observe(hero, {attributes: true, attributeFilter: ["hidden"]});
-    /* label tampilan mengikuti bahasa yang sedang aktif */
-    new MutationObserver(segarkanLabelMode)
-      .observe(document.documentElement, {attributes: true, attributeFilter: ["lang"]});
-  }
-  /* melewati batas HP/desktop: muat pengaturan tampilan barunya */
-  function gantiMode(){ terapkan(); segarkanSlider(); }
-  if(mqHp.addEventListener) mqHp.addEventListener("change", gantiMode);
-  else if(mqHp.addListener) mqHp.addListener(gantiMode);
-
-  terapkan();
-  segarkanSlider();
-  segarkanTombol();
 })();
 </script>
 </body>
