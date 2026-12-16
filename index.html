@@ -1540,6 +1540,27 @@ html.hemat-plus .menu button:active .bg-menu i,html.hemat-plus .menu button.terp
 /* reduced-motion: versi lebih pelan & lembut tapi tetap terlihat
    (mengalahkan animation/transition:none global, sejalan
    pengecualian ambient lain atas permintaan CEO) */
+/* ============================================================
+   DOUBLE TAP MENU ALA BILTZY (arahan CEO)
+   Tap/klik pertama hanya MEMILIH: ribbon background bergerak
+   tampil (.terpilih), huruf membesar/miring, bunyi geser,
+   status bar menunjukkan menu + petunjuk "tap lagi untuk
+   masuk". Menu hasil tap pertama ditandai .siap-masuk: hurufnya
+   terus bergelombang (seperti hover, tapi menetap di sentuh
+   yang tidak punya hover) dan nomornya hijau membesar.
+   Tap/klik kedua pada menu yang sama baru MASUK (transisi
+   lingkaran + whoosh/denting). Mode hemat: gelombang huruf mati seperti
+   hover; reduced-motion: gelombang lebih pelan & lembut.
+   ============================================================ */
+html.gerak-siap .menu button.siap-masuk .huruf{
+  animation:hurufGelombang .46s cubic-bezier(.35,.6,.4,1) calc(var(--i,0)*42ms) infinite alternate}
+.menu button.siap-masuk .no{color:var(--hijau);
+  transform:translateY(-.35em) rotate(-10deg) scale(1.35)}
+html.hemat .menu button.siap-masuk .huruf{animation:none!important}
+@media (prefers-reduced-motion:reduce){
+  html.gerak-siap .menu button.siap-masuk .huruf{
+    animation:hurufGelombang .55s cubic-bezier(.35,.6,.4,1) calc(var(--i,0)*42ms) infinite alternate!important}
+}
 @media (prefers-reduced-motion:reduce){
   .menu button{--bg-ayun-x:3px;--bg-ayun-y:-1px;
     --bg-skala-x:1.015;--bg-skala-y:1.035;
@@ -1557,6 +1578,91 @@ html.hemat-plus .menu button:active .bg-menu i,html.hemat-plus .menu button.terp
   .menu button:hover .bg-menu i,.menu button:focus-visible .bg-menu i,
   .menu button:active .bg-menu i,.menu button.terpilih .bg-menu i{
     animation:bgPolaAlir 2s ease-in-out infinite alternate!important}
+}
+/* ============================================================
+   JUDUL TENGAH ATAS + FONT MENU LEBIH BESAR (arahan CEO)
+   "kanan kiri font nya kosong kalo bisa font nya besarin aja"
+   + "nama irgy f.s taruh di tengah atas": judul IRGY F.S kini
+   baris sendiri di tengah atas hero (huruf acak Wildeast,
+   lebih besar), menu di bawahnya di kolom kiri dengan font
+   diperbesar di desktop & HP supaya ruang kosong kiri-kanan
+   lebih terisi, karakter tetap kanan/bawah. Batas dvh/vw di
+   tiap breakpoint menjaga: tidak overflow, VISI & MISI /
+   VISION & MISSION tidak menyentuh karakter di HP, judul
+   tidak menabrak tombol ID|EN (padding atas memberi ruang),
+   menu tidak menabrak strip diagonal/kota/status bar,
+   target sentuh tetap besar, layout fixed satu layar.
+   Strip diagonal lewat di belakang judul (judul z di atasnya,
+   huruf putih tetap terbaca di atas strip hitam).
+   ============================================================ */
+.hero-isi{grid-template-columns:1.22fr .78fr;
+  grid-template-rows:auto minmax(0,1fr);
+  grid-template-areas:"judul judul" "menu tokoh";
+  align-items:stretch;row-gap:.15rem;max-width:1540px;
+  padding-top:1rem;
+  padding-left:calc(clamp(3rem,6vw,7rem) + env(safe-area-inset-left,0px))}
+.nama-irgy{grid-area:judul;justify-self:center;text-align:center;
+  margin:0;letter-spacing:.02em;line-height:.92;
+  font-size:min(12.5rem,15vw,16dvh);transform-origin:center bottom}
+.hero-isi>div{grid-area:menu;align-self:center}
+.hero-gambar{grid-area:tokoh;width:min(100%,580px)}
+.menu{gap:clamp(0rem,.35dvh,.3rem)}
+.menu button{font-size:min(7rem,9.5vw,8.6dvh);letter-spacing:.03em}
+.menu button.menu-panjang{font-size:min(6.2rem,8.6vw,8.6dvh)}
+html[lang="en"] .menu button.menu-panjang{font-size:min(5.2rem,7.2vw,8.6dvh)}
+.menu li:nth-child(2){margin-left:2.2rem}
+.menu li:nth-child(3){margin-left:.6rem}
+.menu li:nth-child(4){margin-left:3.2rem}
+.menu li:nth-child(5){margin-left:.35rem}
+.menu li:nth-child(6){margin-left:2.6rem}
+.kota{height:clamp(80px,11dvh,120px)}
+@media (max-width:900px){
+  .hero-isi{grid-template-columns:1.18fr .82fr;
+    padding-top:3.6rem;
+    padding-left:calc(clamp(1.6rem,5vw,3.5rem) + env(safe-area-inset-left,0px))}
+  .nama-irgy{font-size:min(8.5rem,16vw,12.5dvh)}
+  .menu{gap:clamp(.02rem,.6dvh,.5rem)}
+  .menu button{font-size:min(5.2rem,11.8vw,8dvh)}
+  .menu button.menu-panjang{font-size:min(4.6rem,10vw,8dvh)}
+  html[lang="en"] .menu button.menu-panjang{font-size:min(3.4rem,7vw,7.6dvh)}
+  .menu li:nth-child(2){margin-left:1.1rem}
+  .menu li:nth-child(4){margin-left:1.5rem}
+  .menu li:nth-child(6){margin-left:1.2rem}
+}
+@media (max-width:600px){
+  .hero-isi{grid-template-columns:1.28fr .72fr;gap:.15rem;
+    padding-top:4.2rem;
+    padding-right:calc(.55rem + env(safe-area-inset-right,0px));
+    padding-left:calc(.85rem + env(safe-area-inset-left,0px))}
+  .nama-irgy{font-size:min(6.4rem,17.5vw,11dvh)}
+  .menu{gap:clamp(.05rem,1dvh,.55rem)}
+  .menu button{font-size:min(4.4rem,12.4vw,7.2dvh);
+    padding:.18rem .3rem;min-height:50px}
+  .menu button.menu-panjang{font-size:min(4rem,10.6vw,7.2dvh)}
+  html[lang="en"] .menu button.menu-panjang{font-size:min(3rem,7.6vw,7.2dvh)}
+  .menu li:nth-child(2){margin-left:.7rem}
+  .menu li:nth-child(3){margin-left:.2rem}
+  .menu li:nth-child(4){margin-left:.9rem}
+  .menu li:nth-child(5){margin-left:0}
+  .menu li:nth-child(6){margin-left:.55rem}
+  .kota{height:clamp(58px,10dvh,88px)}
+}
+@media (max-width:380px){
+  .nama-irgy{font-size:min(5.6rem,16.5vw,10.5dvh)}
+  .menu button{font-size:min(4rem,11.4vw,7dvh)}
+  .menu button.menu-panjang{font-size:min(3.6rem,10vw,7dvh)}
+  html[lang="en"] .menu button.menu-panjang{font-size:min(2.7rem,7vw,7dvh)}
+}
+@media (max-height:560px){
+  .hero-isi{grid-template-columns:1.25fr .75fr;gap:.5rem;
+    padding-top:.6rem;
+    padding-left:calc(clamp(3rem,10vw,7rem) + env(safe-area-inset-left,0px))}
+  .nama-irgy{font-size:min(4.2rem,8.5vw,13dvh)}
+  .menu{gap:0}
+  .menu button{font-size:min(3.4rem,6.4vw,8.6dvh);min-height:44px}
+  .menu button.menu-panjang{font-size:min(2.8rem,5.2vw,8.6dvh)}
+  html[lang="en"] .menu button.menu-panjang{font-size:min(2.4rem,4.5vw,8.6dvh)}
+  .kota{height:36px}
 }
 </style>
 </head>
@@ -1612,22 +1718,22 @@ html.hemat-plus .menu button:active .bg-menu i,html.hemat-plus .menu button.terp
   <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>IRGY F.S <b>★</b> GRIN CLIPS <b>★</b> SI BRO GRIN <b>★</b> IRGY F.S <b>★</b> GRIN CLIPS <b>★</b> SI BRO GRIN <b>★</b> IRGY F.S <b>★</b> GRIN CLIPS <b>★</b> SI BRO GRIN <b>★</b> IRGY F.S <b>★</b> GRIN CLIPS <b>★</b> SI BRO GRIN <b>★</b> IRGY F.S <b>★</b> GRIN CLIPS <b>★</b> SI BRO GRIN <b>★</b> IRGY F.S <b>★</b> GRIN CLIPS <b>★</b> SI BRO GRIN <b>★</b> </span><span>IRGY F.S <b>★</b> GRIN CLIPS <b>★</b> SI BRO GRIN <b>★</b> IRGY F.S <b>★</b> GRIN CLIPS <b>★</b> SI BRO GRIN <b>★</b> IRGY F.S <b>★</b> GRIN CLIPS <b>★</b> SI BRO GRIN <b>★</b> IRGY F.S <b>★</b> GRIN CLIPS <b>★</b> SI BRO GRIN <b>★</b> IRGY F.S <b>★</b> GRIN CLIPS <b>★</b> SI BRO GRIN <b>★</b> IRGY F.S <b>★</b> GRIN CLIPS <b>★</b> SI BRO GRIN <b>★</b> </span></div></div>
 
   <div class="hero-isi">
+    <h1 class="nama-irgy" data-ransom="acak" aria-label="IRGY F.S" tabindex="-1">IRGY F.S</h1>
     <div>
-      <h1 class="nama-irgy" data-ransom="acak" aria-label="IRGY F.S" tabindex="-1">IRGY F.S</h1>
       <nav aria-label="Menu utama">
         <ul class="menu" id="menuUtama">
           <li><button type="button" data-target="tentang" data-no="01" aria-label="01 Tentang" aria-current="true"
-            data-status="Kenalan dulu sama Irgy F.S" data-sub="Ketuk untuk membuka layarnya"><span class="bg-menu" aria-hidden="true"><i></i></span><span class="no" aria-hidden="true">01</span><span data-ransom="acak" aria-hidden="true">TENTANG</span></button></li>
+            aria-describedby="statusSub" data-status="Kenalan dulu sama Irgy F.S" data-sub="Tap lagi untuk masuk"><span class="bg-menu" aria-hidden="true"><i></i></span><span class="no" aria-hidden="true">01</span><span data-ransom="acak" aria-hidden="true">TENTANG</span></button></li>
           <li><button type="button" data-target="karya" data-no="02" aria-label="02 Karya"
-            data-status="Lihat karya pilihan" data-sub="Ketuk untuk membuka layarnya"><span class="bg-menu" aria-hidden="true"><i></i></span><span class="no" aria-hidden="true">02</span><span data-ransom="acak" aria-hidden="true">KARYA</span></button></li>
+            aria-describedby="statusSub" data-status="Lihat karya pilihan" data-sub="Tap lagi untuk masuk"><span class="bg-menu" aria-hidden="true"><i></i></span><span class="no" aria-hidden="true">02</span><span data-ransom="acak" aria-hidden="true">KARYA</span></button></li>
           <li><button type="button" data-target="channel" data-no="03" aria-label="03 Channel"
-            data-status="Tiga channel, satu kreator" data-sub="Ketuk untuk membuka layarnya"><span class="bg-menu" aria-hidden="true"><i></i></span><span class="no" aria-hidden="true">03</span><span data-ransom="acak" aria-hidden="true">CHANNEL</span></button></li>
+            aria-describedby="statusSub" data-status="Tiga channel, satu kreator" data-sub="Tap lagi untuk masuk"><span class="bg-menu" aria-hidden="true"><i></i></span><span class="no" aria-hidden="true">03</span><span data-ransom="acak" aria-hidden="true">CHANNEL</span></button></li>
           <li><button type="button" data-target="skill" data-no="04" aria-label="04 Skill"
-            data-status="Keahlian di balik layar" data-sub="Ketuk untuk membuka layarnya"><span class="bg-menu" aria-hidden="true"><i></i></span><span class="no" aria-hidden="true">04</span><span data-ransom="acak" aria-hidden="true">SKILL</span></button></li>
+            aria-describedby="statusSub" data-status="Keahlian di balik layar" data-sub="Tap lagi untuk masuk"><span class="bg-menu" aria-hidden="true"><i></i></span><span class="no" aria-hidden="true">04</span><span data-ransom="acak" aria-hidden="true">SKILL</span></button></li>
           <li><button type="button" class="menu-panjang" data-target="visi-misi" data-no="05" aria-label="05 Visi &amp; Misi"
-            data-status="Visi &amp; misi merintis di dunia game" data-sub="Ketuk untuk membuka layarnya"><span class="bg-menu" aria-hidden="true"><i></i></span><span class="no" aria-hidden="true">05</span><span data-ransom="acak" aria-hidden="true">VISI &amp; MISI</span></button></li>
+            aria-describedby="statusSub" data-status="Visi &amp; misi merintis di dunia game" data-sub="Tap lagi untuk masuk"><span class="bg-menu" aria-hidden="true"><i></i></span><span class="no" aria-hidden="true">05</span><span data-ransom="acak" aria-hidden="true">VISI &amp; MISI</span></button></li>
           <li><button type="button" data-target="kontak" data-no="06" aria-label="06 Kontak"
-            data-status="Mampir dan nonton karyanya" data-sub="Ketuk untuk membuka layarnya"><span class="bg-menu" aria-hidden="true"><i></i></span><span class="no" aria-hidden="true">06</span><span data-ransom="acak" aria-hidden="true">KONTAK</span></button></li>
+            aria-describedby="statusSub" data-status="Mampir dan nonton karyanya" data-sub="Tap lagi untuk masuk"><span class="bg-menu" aria-hidden="true"><i></i></span><span class="no" aria-hidden="true">06</span><span data-ransom="acak" aria-hidden="true">KONTAK</span></button></li>
         </ul>
       </nav>
     </div>
@@ -1644,7 +1750,7 @@ html.hemat-plus .menu button:active .bg-menu i,html.hemat-plus .menu button.terp
     <span class="bintang-hijau" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg></span>
     <div class="status-teks" id="statusTeks">
       <strong id="statusJudul">Kenalan dulu sama Irgy F.S</strong>
-      <small id="statusSub">Ketuk untuk membuka layarnya</small>
+      <small id="statusSub">Tap lagi untuk masuk</small>
     </div>
     <span class="nomor-besar" id="statusNomor" aria-hidden="true">01</span>
   </div>
@@ -2080,7 +2186,7 @@ html.hemat-plus .menu button:active .bg-menu i,html.hemat-plus .menu button.terp
   });
 
   /* ---- sound effect WebAudio sintetis (tanpa file eksternal) ---- */
-  var audioCtx = null, gainUtama = null, hoverTerakhir = 0;
+  var audioCtx = null, gainUtama = null, hoverTerakhir = 0, pilihTerakhir = 0;
   function buatAudio(){
     if(audioCtx){
       if(audioCtx.state === "suspended") audioCtx.resume();
@@ -2091,11 +2197,13 @@ html.hemat-plus .menu button:active .bg-menu i,html.hemat-plus .menu button.terp
     audioCtx = new AC();
     gainUtama = audioCtx.createGain();
     /* Master gain SFX: 0,32 (dua kali lipat dari 0,16 atas
-       permintaan CEO supaya hover/masuk/keluar terdengar jelas
-       lebih besar). Puncak tiap bunyi sebelum master: denting
-       0,4, blip ±0,42, whoosh 0,9×0,55≈0,5 — sesudah master
-       puncak tertinggi ±0,16, jauh di bawah batas clipping 1,0,
-       jadi karakter bunyi utuh tanpa distorsi. */
+       permintaan CEO supaya semua bunyi terdengar jelas lebih
+       besar; volume besar ini dipertahankan untuk SFX double
+       tap nomor 16). Puncak tiap bunyi sebelum master: geser
+       0,38, denting 0,4, whoosh 0,9×0,55≈0,5; tumpang tindih
+       terburuk whoosh+denting saat masuk <0,9 — sesudah master
+       <0,29, jauh di bawah batas clipping 1,0, jadi karakter
+       bunyi utuh tanpa distorsi. */
     gainUtama.gain.value = 0.32;
     gainUtama.connect(audioCtx.destination);
     return true;
@@ -2113,39 +2221,51 @@ html.hemat-plus .menu button:active .bg-menu i,html.hemat-plus .menu button.terp
     o.connect(g); g.connect(gainUtama);
     o.start(t); o.stop(t + dur + 0.05);
   }
-  /* Bunyi blip dua nada pilihan CEO nomor 3: untuk masuk ke
-     layar tujuan. Nada segitiga 880Hz selama 0,09 detik, lalu
-     nada segitiga 1320Hz selama 0,12 detik yang mulai 0,07
-     detik setelah nada pertama; envelope sin halus naik-turun,
-     volume kecil. */
-  function bunyiBlip(){
+  /* Bunyi memilih menu pilihan CEO nomor 16 "geser -> whoosh +
+     denting": tap/klik PERTAMA berbunyi geser — nada segitiga
+     naik 400->900Hz selama ±0,14 detik, envelope sin halus
+     naik-turun. Hover mouse tanpa klik tetap denting pendek
+     nomor 12 di bawah, jadi geser khusus tanda memilih. */
+  function bunyiGeser(){
     if(!audioCtx) return;
     var mainkan = function(){
-      var t = audioCtx.currentTime;
-      [[880, 0, 0.09], [1320, 0.07, 0.12]].forEach(function(n){
-        var o = audioCtx.createOscillator(), g = audioCtx.createGain();
-        o.type = "triangle";
-        o.frequency.setValueAtTime(n[0], t + n[1]);
-        var kurva = new Float32Array(33);
-        for(var i = 0; i < kurva.length; i++){
-          kurva[i] = 0.42 * Math.sin(Math.PI * i / (kurva.length - 1));
-        }
-        g.gain.setValueCurveAtTime(kurva, t + n[1], n[2]);
-        o.connect(g); g.connect(gainUtama);
-        o.start(t + n[1]); o.stop(t + n[1] + n[2] + 0.02);
-      });
+      var t = audioCtx.currentTime, dur = 0.14;
+      var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = "triangle";
+      o.frequency.setValueAtTime(400, t);
+      o.frequency.exponentialRampToValueAtTime(900, t + dur);
+      var kurva = new Float32Array(33);
+      for(var i = 0; i < kurva.length; i++){
+        kurva[i] = 0.38 * Math.sin(Math.PI * i / (kurva.length - 1));
+      }
+      g.gain.setValueCurveAtTime(kurva, t, dur);
+      o.connect(g); g.connect(gainUtama);
+      o.start(t); o.stop(t + dur + 0.02);
     };
     if(audioCtx.state === "running") mainkan();
     else if(audioCtx.resume) audioCtx.resume().then(mainkan).catch(function(){});
   }
+  /* Geser memilih di-throttle 200ms: di HP bunyinya mulai saat
+     pointerdown, lalu klik yang menyusul sesaat kemudian tidak
+     mengulanginya; di desktop bunyinya saat klik pertama.
+     hoverTerakhir ikut diperbarui supaya denting hover tidak
+     menimpa geser yang sedang bunyi. */
+  function bunyiPilih(){
+    var kini = Date.now();
+    if(!audioCtx || kini - pilihTerakhir < 200) return;
+    pilihTerakhir = kini;
+    hoverTerakhir = kini;
+    bunyiGeser();
+  }
   /* Bunyi hover menu pilihan CEO nomor 12: denting pendek.
      Satu nada segitiga 1568Hz selama ±0,16 detik, envelope
-     sin halus naik-turun, volume kecil — berbeda jelas dari
-     blip masuk dan whoosh keluar. */
-  function bunyiDenting(){
+     sin halus naik-turun. Denting yang sama dipakai lebih
+     panjang (±0,25 detik, mulai 0,1 detik setelah whoosh)
+     sebagai bunyi masuk tap/klik kedua nomor 16. */
+  function bunyiDenting(durasi, jeda){
     if(!audioCtx) return;
     var mainkan = function(){
-      var t = audioCtx.currentTime, dur = 0.16;
+      var t = audioCtx.currentTime + (jeda || 0), dur = durasi || 0.16;
       var o = audioCtx.createOscillator(), g = audioCtx.createGain();
       o.type = "triangle";
       o.frequency.setValueAtTime(1568, t);
@@ -2157,30 +2277,33 @@ html.hemat-plus .menu button:active .bg-menu i,html.hemat-plus .menu button.terp
       o.connect(g); g.connect(gainUtama);
       o.start(t); o.stop(t + dur + 0.02);
     };
-    if(audioCtx.state === "running") mainkan();
+    /* jeda (denting masuk) dijadwalkan langsung seclock dengan
+       whoosh supaya jarak 0,1 detiknya persis walau konteks
+       baru dibangunkan; denting hover menunggu konteks jalan */
+    if(jeda || audioCtx.state === "running") mainkan();
     else if(audioCtx.resume) audioCtx.resume().then(mainkan).catch(function(){});
   }
-  /* Hover: denting yang sama untuk hover desktop, fokus
-     keyboard, dan sentuh menu di HP sebelum memilih;
-     di-throttle 140ms supaya menyapu banyak menu tidak jadi
-     beruntun. Hanya bunyi setelah interaksi pertama pengguna
-     (audioCtx lahir dari pointerdown/keydown; hover sebelum
-     itu diam sesuai aturan autoplay browser). */
+  /* Hover: denting pendek untuk hover mouse tanpa klik dan
+     fokus keyboard; di-throttle 140ms supaya menyapu banyak
+     menu tidak jadi beruntun. Hanya bunyi setelah interaksi
+     pertama pengguna (audioCtx lahir dari pointerdown/keydown;
+     hover sebelum itu diam sesuai aturan autoplay browser). */
   function bunyiHover(){
     var kini = Date.now();
     if(!audioCtx || kini - hoverTerakhir < 140) return;
     hoverTerakhir = kini;
     bunyiDenting();
   }
-  /* Masuk: blip dua nada saat layar tujuan muncul di tengah
-     transisi lingkaran (dijadwalkan tampilLayar di titik
-     tukar), terpisah dari denting hover oleh sapuan lingkaran
-     jadi tidak bertabrakan. hoverTerakhir diperbarui supaya
-     hover yang terpicu layar baru tidak langsung menimpanya. */
+  /* Masuk (tap/klik kedua, Enter keyboard): whoosh kecil
+     ditambah denting 1568Hz ±0,25 detik yang mulai 0,1 detik
+     setelah whoosh, di awal sapuan lingkaran — contoh nomor
+     16 pilihan CEO. hoverTerakhir/pilihTerakhir diperbarui
+     supaya denting hover/geser tidak menimpanya. */
   function bunyiMasuk(){
     if(!buatAudio()) return;
-    hoverTerakhir = Date.now();
-    bunyiBlip();
+    hoverTerakhir = pilihTerakhir = Date.now();
+    bunyiWhoosh();
+    bunyiDenting(0.25, 0.1);
   }
   function bunyiKlik(){ nada(660, 880, 0.08, "triangle", 0.32); }
   /* Bunyi transisi lingkaran pilihan CEO nomor 4: whoosh kecil.
@@ -2190,11 +2313,10 @@ html.hemat-plus .menu button:active .bg-menu i,html.hemat-plus .menu button.terp
      selesai jauh sebelum animasi ±1,15 detik berakhir, jadi
      terasa menyatu tanpa mendominasi. Buffer dibuat sekali
      dan dinormalisasi supaya volume konsisten tiap transisi.
-     Whoosh ini bunyi keluar/kembali pilihan CEO: tampilLayar
-     memainkannya hanya di awal transisi ke menu hero (tombol
-     Kembali, Escape, tombol back browser), mengganti bunyi
-     kembali lama berupa nada turun. Transisi masuk memakai
-     blip dua nada, jadi satu bunyi per transisi, tidak dobel. */
+     Whoosh ini bunyi keluar/kembali pilihan CEO (sendirian,
+     di awal transisi ke menu hero: tombol Kembali, Escape,
+     tombol back browser) dan separuh bunyi masuk nomor 16
+     (whoosh + denting menyusul 0,1 detik kemudian). */
   var bufferWhoosh = null;
   function bunyiWhoosh(){
     if(!buatAudio()) return;
@@ -2237,10 +2359,35 @@ html.hemat-plus .menu button:active .bg-menu i,html.hemat-plus .menu button.terp
   var lingkaran = document.getElementById("transisiLingkaran");
   document.body.appendChild(lingkaran); /* jaminan: anak terakhir body, di atas semua elemen fixed */
   var menuAktif = null;
+  /* Double tap ala menu game Biltzy: menuAktif = pilihan visual
+     (hover desktop, fokus keyboard, atau bawaan awal), sedangkan
+     menuSiapMasuk = menu yang sudah dikonfirmasi tap/klik
+     PERTAMA. Tap/klik pertama hanya memilih + menandai
+     siap-masuk (ribbon bergerak, huruf membesar/miring,
+     geser, status bar + petunjuk "tap lagi untuk masuk");
+     tap/klik KEDUA pada menu yang sama baru masuk. Karena
+     keduanya terpisah, menu bawaan/hover yang sudah terpilih
+     pun tidak langsung terbuka pada sentuhan pertama.
+     Memindahkan pilihan (tap/hover/Tab/panah ke menu lain)
+     membatalkan siap-masuk. Enter/Space keyboard langsung
+     masuk. klikMasukBtn memberi tahu reaksi karakter bahwa
+     klik ini benar-benar masuk (burst), bukan sekadar memilih. */
+  var menuSiapMasuk = null;
+  var klikMasukBtn = null;
   var cekReveal = null;
+
+  function tandaiSiapMasuk(){
+    tombolMenu.forEach(function(b){
+      b.classList.toggle("siap-masuk", b === menuSiapMasuk);
+    });
+  }
 
   function pilihMenu(btn){
     var berubah = menuAktif !== btn;
+    if(berubah && menuSiapMasuk !== btn){
+      menuSiapMasuk = null;
+      tandaiSiapMasuk();
+    }
     menuAktif = btn;
     tombolMenu.forEach(function(b){
       b.classList.toggle("terpilih", b === btn);
@@ -2443,19 +2590,14 @@ html.hemat-plus .menu button:active .bg-menu i,html.hemat-plus .menu button.terp
        memakai versi lembut yang tetap terlihat atas permintaan CEO */
     popSumber(opsi.sumber);
     var waktu = jalankanLingkaran(opsi.titik, id === "menu", labelUntuk(id));
-    /* Pembagian SFX final pilihan CEO: masuk ke layar tujuan =
-       blip dua nada nomor 3 saat layar tujuan muncul (titik
-       tukar, lingkaran mulai membuka); keluar/kembali ke menu
-       hero = whoosh kecil nomor 4 di awal transisi. Satu bunyi
-       per transisi, dan blip masuk terpisah dari denting hover
-       oleh sapuan lingkaran, jadi urutannya hover denting →
-       blip masuk → whoosh keluar, tanpa dobel bertabrakan.
-       Timer blip ikut timerTransisi + cek token, sehingga
-       batal bila transisi diganti di tengah jalan. */
+    /* Pembagian SFX pilihan CEO nomor 16: hover mouse tanpa
+       klik = denting pendek nomor 12; tap/klik pertama memilih
+       = geser 400->900Hz; masuk ke layar tujuan (tap/klik
+       kedua/Enter) = whoosh kecil + denting 1568Hz mulai 0,1
+       detik setelahnya, di awal sapuan lingkaran; keluar/
+       kembali ke menu hero = whoosh kecil saja. */
     if(id === "menu") bunyiWhoosh();
-    else timerTransisi.push(setTimeout(function(){
-      if(token === tokenTransisi) bunyiMasuk();
-    }, waktu.tukar));
+    else bunyiMasuk();
     timerTransisi.push(setTimeout(function(){
       if(token === tokenTransisi) terapkanLayar(id, opsi.fokus);
     }, waktu.tukar));
@@ -2479,18 +2621,39 @@ html.hemat-plus .menu button:active .bg-menu i,html.hemat-plus .menu button.terp
       try{ if(btn.matches(":focus-visible")) bunyiHover(); }catch(e){}
     });
     /* HP: disentuh/ditekan langsung terpilih (ribbon background
-       bergerak saat :active) + bunyi denting yang sama, sebelum
-       klik menjalankan transisi lingkaran */
+       bergerak saat :active) + bunyi geser memilih. Bila menu
+       ini sudah siap-masuk, tekanan ini adalah tap kedua yang
+       akan masuk, jadi geser dilewati — bunyinya whoosh +
+       denting masuk saja, tidak dobel. */
     btn.addEventListener("pointerdown", function(e){
       if(e.pointerType === "mouse") return;
       buatAudio();
+      var akanMasuk = menuSiapMasuk === btn;
       pilihMenu(btn);
-      bunyiHover();
+      if(!akanMasuk) bunyiPilih();
     });
     btn.addEventListener("click", function(e){
+      /* Keyboard (Enter/Space pada menu terpilih, detail 0)
+         langsung masuk; tap/klik kedua pada menu siap-masuk
+         juga masuk: transisi lingkaran + whoosh/denting. */
+      if(e.detail === 0 || menuSiapMasuk === btn){
+        menuSiapMasuk = null;
+        tandaiSiapMasuk();
+        klikMasukBtn = btn;
+        pilihMenu(btn);
+        /* bunyi masuk = whoosh + denting dari tampilLayar di awal transisi */
+        tampilLayar(btn.getAttribute("data-target"), {titik: titikDari(e, btn), sumber: btn});
+        return;
+      }
+      /* Tap/klik pertama: hanya memilih, TIDAK berpindah layar,
+         berbunyi geser. Di HP gesernya sudah bunyi saat
+         pointerdown dan throttle bunyiPilih mencegah dobel di
+         sini; di desktop klik pertama inilah yang berbunyi
+         geser, sesudah denting hover tanpa klik. */
       pilihMenu(btn);
-      /* bunyi masuk = blip dua nada dari tampilLayar saat layar tujuan muncul */
-      tampilLayar(btn.getAttribute("data-target"), {titik: titikDari(e, btn), sumber: btn});
+      menuSiapMasuk = btn;
+      tandaiSiapMasuk();
+      bunyiPilih();
     });
   });
   document.querySelectorAll("[data-kembali]").forEach(function(btn){
@@ -2523,6 +2686,25 @@ html.hemat-plus .menu button:active .bg-menu i,html.hemat-plus .menu button.terp
   document.addEventListener("keydown", function(e){
     if(e.key === "Escape" && layarAktif !== "menu"){
       tampilLayar("menu");
+      return;
+    }
+    /* Panah memindahkan pilihan menu (fokus ikut pindah, jadi
+       ribbon/status/denting mengikuti lewat handler fokus);
+       Enter pada menu terpilih langsung masuk lewat klik
+       keyboard di handler menu. */
+    if(layarAktif !== "menu") return;
+    var idx = tombolMenu.indexOf(document.activeElement);
+    if(idx < 0) return;
+    var tujuan = null;
+    if(e.key === "ArrowDown" || e.key === "ArrowRight")
+      tujuan = tombolMenu[(idx + 1) % tombolMenu.length];
+    else if(e.key === "ArrowUp" || e.key === "ArrowLeft")
+      tujuan = tombolMenu[(idx - 1 + tombolMenu.length) % tombolMenu.length];
+    else if(e.key === "Home") tujuan = tombolMenu[0];
+    else if(e.key === "End") tujuan = tombolMenu[tombolMenu.length - 1];
+    if(tujuan){
+      e.preventDefault();
+      tujuan.focus({preventScroll: true});
     }
   });
 
@@ -2608,7 +2790,16 @@ html.hemat-plus .menu button:active .bg-menu i,html.hemat-plus .menu button.terp
       heroEl.classList.add("menu-disentuh"); skalaTarget = 1.035;
       if(mulaiParallax) mulaiParallax();
     });
+    btn.addEventListener("pointerdown", function(e){
+      if(e.pointerType === "mouse") return;
+      heroEl.classList.add("menu-disentuh"); skalaTarget = 1.035; tokohPop();
+      if(mulaiParallax) mulaiParallax();
+    });
     btn.addEventListener("click", function(){
+      /* tap/klik pertama memilih: karakter pop saja; burst
+         speed-lines hanya saat klik ini benar-benar masuk */
+      if(klikMasukBtn !== btn){ tokohPop(); return; }
+      klikMasukBtn = null;
       heroEl.classList.remove("tokoh-meledak");
       void heroEl.offsetWidth;
       heroEl.classList.add("tokoh-meledak");
@@ -2875,7 +3066,7 @@ html.hemat-plus .menu button:active .bg-menu i,html.hemat-plus .menu button.terp
   var KAMUS_EN = {
   "Kreator": "Creator",
   "Kenalan dulu sama Irgy F.S": "Get to know Irgy F.S",
-  "Ketuk untuk membuka layarnya": "Tap to open the screen",
+  "Tap lagi untuk masuk": "Tap again to enter",
   "Lihat karya pilihan": "See selected works",
   "Tiga channel, satu kreator": "Three channels, one creator",
   "Keahlian di balik layar": "Skills behind the scenes",
